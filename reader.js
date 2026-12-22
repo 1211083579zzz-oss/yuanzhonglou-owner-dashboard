@@ -17,8 +17,11 @@ const quiet=s=>'<p class="dim">'+s+'</p>';
 const note=s=>'<p class="callout">'+s+'</p>';
 function report(){
   const r=d.reports['report'+day];
+  const tabName=n=>d.reports['report'+n].end===cnDate(-1)?(n===1?'昨日':'近'+n+'日'):(n===1?md(d.reports.report1.end):n+'日');
+  const year=r.start.slice(0,4)===r.end.slice(0,4)?r.start.slice(0,4)+' 年 ':'';
+  const range=year?year+period(r):r.start+' 至 '+r.end;
   const rows=r.metrics.map(([money,mc,nights,nc],i)=>'<tr><th><button class="metric" data-action="metric'+i+'">'+metricNames[i]+icon('arrow')+'</button></th><td><strong>'+amount(money)+'</strong></td><td>'+diff(mc,i===4)+'</td><td><strong>'+num(nights)+'</strong></td><td>'+diff(nc,i===4)+'</td></tr>').join('');
-  return '<div class="section-head"><h2>经营概览</h2><div class="tabs" role="group" aria-label="经营周期">'+[1,7,30].map(n=>'<button aria-pressed="'+(day===n)+'" data-action="period'+n+'">'+(n===1?'昨日':'近'+n+'日')+'</button>').join('')+'</div></div><div class="caption">'+icon('calendar')+period(r)+'　·　对比前 '+day+' 日</div><table aria-label="金额、间夜与上期对比"><thead><tr><th>指标</th><th>金额</th><th>环比</th><th>间夜</th><th>环比</th></tr></thead><tbody>'+rows+'</tbody></table><div class="tail"><span>核销金额与结算到账分开统计</span>'+more('overview','生意经')+'</div>';
+  return '<div class="section-head"><h2>经营概览</h2><div class="tabs" role="group" aria-label="经营周期">'+[1,7,30].map(n=>'<button aria-pressed="'+(day===n)+'" data-action="period'+n+'">'+tabName(n)+'</button>').join('')+'</div></div><div class="caption">'+icon('calendar')+range+' · 对比前 '+day+' 日'+(r.end===cnDate(-1)?'':' · 历史')+'</div><table aria-label="金额、间夜与上期对比"><thead><tr><th>指标</th><th>金额</th><th>环比</th><th>间夜</th><th>环比</th></tr></thead><tbody>'+rows+'</tbody></table><div class="tail"><span>核销金额与结算到账分开统计</span>'+more('overview','生意经')+'</div>';
 }
 function render(){
   document.querySelector('h1').textContent=d.store;
@@ -26,7 +29,7 @@ function render(){
   $('tools').innerHTML=link('new','最新订单','top-btn sync');
   const multiple=new Set(Object.keys(queue).map(stamp)).size>1;
   const counters=['today','new','after','waiting'].map(k=>{
-    const name=k==='today'&&stamp(k).slice(0,10)!==cnDate()?md(stamp(k))+' 待入住':queue[k];
+    const name=k==='today'&&stamp(k).slice(0,10)!==cnDate()?'当日待入住':queue[k];
     return btn(k,'<span>'+name+icon('arrow')+'</span><strong>'+num(d[k])+'</strong>'+
       (multiple?'<small>'+time(stamp(k))+'</small>':''),'counter '+(d[k]&&k!=='waiting'?'flag':''));
   }).join('');
@@ -55,10 +58,11 @@ function render(){
 }
 function details(key){
   let title=queue[key],body='',target=key,label='去来客 · '+title;
+  if(key==='today'&&stamp(key).slice(0,10)!==cnDate())title=md(stamp(key))+' 待入住快照';
   if(key==='source'){
     title='数据来源与时间';
     const names={...queue,goods:'团购商品',sales:'预售订单',report1:'单日经营',report7:'7 日经营',report30:'30 日经营'};
-      body=quiet('来客与生意经网页快照 · 北京时间')+Object.entries(names).map(([k,v])=>fact(v,stamp(k).slice(0,16).replace('T',' '))).join('')+
+    body=quiet('来客与生意经网页快照 · 北京时间')+Object.entries(names).map(([k,v])=>fact(v,stamp(k).slice(0,16).replace('T',' '))).join('')+
       note('网站每分钟检查是否有新版报表。当前没有接入抖音来客自动推送，新订、变更和退款请到官方页面核对。')+
       quiet('完整链接可以查看经营数据，请只留给老板本人。');
     target='new';label='查看最新订单';
@@ -90,7 +94,7 @@ function details(key){
       new:'核对到店日期、晚数和剩余客房，确认可接待后再到来客处理。',
       total:'包含历史预约、取消及退款记录。确认入住前请核对实际到店情况。'
     };
-    if(key==='after'&&!updatedAt.after)body+=d.afterNotes.map(n=>'<p>'+escapeText(n)+'</p>').join('');
+    if(key==='after'&&d.afterNotes.length)body+=d.afterNotes.map(n=>'<p>'+escapeText(n)+'</p>').join('');
     body+=note(tips[key]);
   }else return;
   sheetKey=key;

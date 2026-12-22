@@ -14,6 +14,7 @@ async function check(manual=false){
     const r=await fetch('./data.enc?v='+Math.floor(lastAttempt/60000),{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:stop.signal});
     if(!r.ok)throw Error('read');
     const file=await r.text();
+    if(d&&shown!==cnDate())render();
     if(file.length>2000000)throw Error('size');
     loaded=true;
     if(file===version&&d){
@@ -27,12 +28,15 @@ async function check(manual=false){
       if(!obj.data?.reports?.report7||!obj.updatedAt||!obj.data.links)throw Error('format');
       if(d&&Object.keys({...queue,goods:1,sales:1,report1:1,report7:1,report30:1}).some(k=>Date.parse(stamp(k))>Date.parse(obj.updatedAt[k]||obj.data.snapshotAt)))throw Error('old');
       const hadReport=!!d;
+      const old=d,oldTimes=updatedAt;
       d=obj.data;updatedAt=obj.updatedAt;
-      render();version=file;
+      try{render();version=file;}
+      catch(err){d=old;updatedAt=oldTimes;if(old)render();throw err;}
       if(hadReport)inform('已载入新发布的报表');
     }
     $('offline').hidden=true;
   }catch{
+    if(d&&shown!==cnDate())render();
     if(d){
       $('offline').hidden=false;
       $('offline').innerHTML='未取得新版，仍显示上次报表。'+btn('refresh','重试');
@@ -54,7 +58,7 @@ async function start(){
   const resume=()=>{if(!document.hidden&&Date.now()-lastAttempt>5000)check();};
   document.addEventListener('visibilitychange',resume);
   window.addEventListener('pageshow',resume);
-  window.addEventListener('online',()=>check());
+  window.addEventListener('online',()=>{if(!document.hidden)check();});
 }
 window.addEventListener('hashchange',()=>location.reload());
 start();
