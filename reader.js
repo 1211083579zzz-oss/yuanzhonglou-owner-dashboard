@@ -165,7 +165,7 @@ async function persistDevice(next){
 
 'use strict';
 // The owner report has no business write path. All controls work on the decrypted report.
-let d, updatedAt, day=7, sheetKey='', shown='', checking=false, toastClock;
+let d, updatedAt, day=7, sheetKey='', shown='', checking=false, toastClock, siteCheckedAt=0;
 let orderFilter=0, saleSort=0;
 const stamp=k=>updatedAt[k]||d.snapshotAt;
 const queue={today:'今日待入住',new:'新订与变更',waiting:'全部待入住',after:'取消与退款',total:'全部预约'};
@@ -181,6 +181,11 @@ const periods=[1,7,30];
 const shortMoney=n=>n==null?'—':'¥'+num(n/100,n%100===0?0:2);
 const selected=(key,label,on)=>'<button data-action="'+key+'" aria-pressed="'+on+'">'+label+'</button>';
 const stampText=k=>stamp(k).slice(0,4)===cnDate().slice(0,4)?time(stamp(k)):stamp(k).slice(0,16).replace('T',' ');
+function updateReportCheck(at=Date.now()){
+  siteCheckedAt=at;
+  const el=$('sync-checked');
+  if(el)el.textContent='本站检查 '+new Date(at+28800000).toISOString().slice(11,16);
+}
 const safeStatus=['全部','已入住','已离店','已取消','已退款','待入住'];
 function report(){
   const r=d.reports['report'+day];
@@ -217,13 +222,14 @@ function render(){
   document.title=d.store+' · 经营看板';
   document.querySelector('h1').textContent=d.store;
   $('tools').innerHTML=btn('source',icon('clock')+'数据说明'+arrow,'status');
-  const dock=[['new','note','新订变更'],['stays','bed','入住跟进'],['voucher','scan','普通券'],['update','refresh','更新数据']];
+  const dock=[['new','note','预约队列'],['stays','bed','入住记录'],['voucher','scan','验券说明'],['update','phone','本机导入']];
   const dataLabel=localKeys.size?'网站快照，含本机导入':'已发布的加密报表';
   $('desk').innerHTML=(deviceWarning?note(deviceWarning):'')+ 
     '<div class="page-heading"><div><h2>经营总览</h2><p>'+d.store+' · 北京时间</p></div>'+btn('refresh',icon('refresh')+'检查报表','refresh-button')+'</div>'+ 
-    '<section class="sync-banner" aria-label="数据连接状态"><span class="sync-symbol">'+icon('info')+'</span><div class="sync-copy"><strong>来客自动同步未接通</strong><p>'+dataLabel+' · 预约数据 '+stampText('today')+'</p></div>'+btn('source','状态详情'+arrow,'sync-detail')+'</section>'+ 
-    '<div class="layout">'+content+'</div><footer><span>'+d.store+' · 只读经营看板</span><span>北京时间</span></footer>'+ 
+    '<section class="sync-banner" aria-label="数据连接状态"><span class="sync-symbol">'+icon('info')+'</span><div class="sync-copy"><strong>抖音来客尚未接入此网站</strong><p>'+dataLabel+' · 预约数据时间 '+stampText('today')+'</p><div class="sync-meta"><span>每分钟检查已发布报表</span><span id="sync-checked">本站检查中</span></div></div>'+btn('source','查看接入状态'+arrow,'sync-detail')+'</section>'+
+    '<div class="layout">'+content+'</div><footer><span>'+d.store+' · 只读报表，不能提交平台操作</span><span>北京时间</span></footer>'+
     '<nav aria-label="快捷操作"><div class="wrap">'+dock.map(([k,ic,t])=>btn(k,icon(ic)+t,'nav-item')).join('')+'</div></nav>';
+  updateReportCheck(siteCheckedAt||Date.now());
   if($('sheet').open&&sheetKey!=='input')details(sheetKey,true);
   shown=cnDate();
 }
@@ -231,14 +237,14 @@ const labelOf=k=>({...queue,stays:'入住跟进',sales:'预售订单',goods:'团
 const sourceOf=k=>(localKeys.has(k)?'本机导入':'网站快照')+' · '+stampText(k);
 function updatePanel(){
   const entries=[...localKeys];
-  return caption('此按钮只检查网站是否发布了新版加密报表，不会从抖音来客请求订单或经营数据。')+
+  return caption('此页每分钟检查已发布的报表，不会从抖音来客请求订单或经营数据。下面的粘贴只保存在当前浏览器。')+
     actionRow('refresh','refresh','检查网站报表','重新读取已发布的数据','')+
-    actionRow('input','phone','粘贴来客汇总','更新本机预约统计或经营概览','')+
-    actionRow('source','clock','各项数据来源','查看记录时间与接入情况','')+
+    actionRow('input','phone','粘贴汇总至本机','更新本机预约统计或经营概览','')+
+    actionRow('source','clock','数据来源与接入状态','查看记录时间和平台连接情况','')+
     (entries.length?'<h3>本机导入</h3>'+entries.map(k=>fact(labelOf(k),stampText(k))).join(''):'')+
     (device.undo&&device.undo.keys.some(k=>localKeys.has(k)&&stamp(k)===device.undo.at)?
       btn('undoImport','撤回上次导入 · '+time(device.undo.at),'btn light full'):'')+
-    caption('本机导入和跟进标记加密保存在当前浏览器。换手机或清除网站数据后不会保留，来客记录不受影响。');
+    caption('本机导入和跟进标记加密保存在当前浏览器。换手机或清除网站数据后不会保留，也不会改动来客记录。');
 }
 function previewPanel(){
   const values=Object.entries(pendingImport.blocks);
@@ -281,7 +287,7 @@ async function changeDevice(key){
       next=proposal(pendingImport.blocks,pendingImport.at);
       const period=Object.keys(pendingImport.blocks).find(k=>k.startsWith('report'));
       if(period)nextDay=Number(period.slice(6));
-      message='已更新本机汇总，可在「更新数据」中撤回';
+      message='已更新本机汇总，可在「本机导入」中撤回';
     }else if(key==='undoImport'&&target==='update'&&device.undo){
       next={marks:device.marks,patch:device.undo.patch};
       compose(published,next);
@@ -360,11 +366,11 @@ function details(key,keep=false){
       '<h3>'+time(d.snapshotAt)+' 在售记录</h3>'+d.catalog.map(x=>'<div class="sale"><span>'+escapeText(x.name)+
         '<small>已售 '+num(x.sold)+(x.paidYuan!=null?' · 商促价 ¥'+num(x.paidYuan):'')+'</small></span><strong>'+shortMoney(x.priceYuan==null?null:x.priceYuan*100)+'</strong></div>').join('');
   }else if(key==='source'){
-    title='数据来源与时间';
-    body=note('未直连抖音来客。网站检查已发布的报表，本机导入只在当前浏览器生效。')+
+    title='接入状态与数据时间';
+    body=note('此网站目前未直连抖音来客。页面每分钟只检查本站已发布的报表，不会实时拉取订单，也不能接单、入住或核销。私有操作工作台尚未部署并连接获批的服务。')+
       '<h3>记录时间 · 北京时间</h3>'+[...Object.keys(queue),'sales','goods','report1','report7','report30'].map(k=>fact(labelOf(k),sourceOf(k))).join('')+
       caption('预约时间为汇总记录时间，部分明细来自较早的复核。持有完整链接即可查看，请勿转发。')+
-      btn('refresh','检查网站报表','btn light full');
+      btn('refresh','重新检查网站报表','btn light full');
   }else if(key==='voucher'){
     title='普通团购券';
     body=note('本店尚未接通普通团购核销权限。这里不会要求输入或保存券码。')+
@@ -373,7 +379,7 @@ function details(key,keep=false){
   }else if(key==='follow'){
     title='本机跟进';body=followPanel();
   }else if(key==='update'){
-    title='更新数据';body=updatePanel();
+    title='本机导入';body=updatePanel();
   }else if(key==='input'){
     title='粘贴来客汇总';
     body='<label for="paste">预约统计或一份完整的生意经概览</label>'+
@@ -399,12 +405,12 @@ function details(key,keep=false){
   const age=(Date.now()-Date.parse(stamp('today')))/60000;
   const old=key==='stays'&&(stamp('today').slice(0,10)!==cnDate()||(age>=0&&age>15));
   if(track)body+=caption(old?'今日待入住记录已超过 15 分钟，请先更新后再标记。':marked(key)?'本机已核对 · '+time(device.marks[key].at)+'，未更改平台订单。':'仅记录本机查看进度，不会更改平台订单。');
-  const extra=key==='source'?btn('update','更新数据','btn light'):
+  const extra=key==='source'?btn('update','本机导入','btn light'):
     key==='stays'?btn('metric3','核销明细','btn light'):['today','new','waiting','after'].includes(key)?btn('orders','预约记录','btn light'):'';
   $('content').innerHTML=body+'<p class="error" id="edit-error" role="alert" hidden></p>';
   $('actions').innerHTML=key==='input'?btn('update','返回','btn light')+btn('preview','预览数据','btn primary'):
     key==='previewData'?btn('input','重新粘贴','btn light')+btn('applyImport','保存到本机','btn primary'):
-    extra+(track?(old?btn('update','更新数据','btn primary'):btn('mark',marked(key)?'撤回标记':'标记已核对','btn primary')):btn('close','完成','btn primary'));
+    extra+(track?(old?btn('update','本机导入','btn primary'):btn('mark',marked(key)?'撤回标记':'标记已核对','btn primary')):btn('close','完成','btn primary'));
   if(!$('sheet').open)$('sheet').showModal();
   if(!keep)$('content').scrollTop=0;
 }

@@ -51,7 +51,7 @@ async function check(manual=false){
       $('offline').innerHTML=reason+'，仍显示上次报表。'+btn('refresh','重试');
     }else locked(reason+'。',true);
   }finally{
-    clearTimeout(timeout);checking=false;
+    clearTimeout(timeout);checking=false;updateReportCheck(Date.now());
   }
 }
 async function start(){
