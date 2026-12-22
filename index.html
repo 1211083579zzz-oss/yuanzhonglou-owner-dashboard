@@ -177,8 +177,8 @@ h1 { font-size: 15px; line-height: 1.2; font-weight: 730 }
   border-radius: 15px;
   color: var(--ink);
   background: var(--brand-soft) linear-gradient(90deg, oklch(.978 .027 129) 0 30%, oklch(.977 .027 129 / .94) 42%, oklch(.977 .027 129 / .22) 65%, transparent 79%) left / cover no-repeat;
-  background-image: linear-gradient(90deg, oklch(.978 .027 129) 0 30%, oklch(.977 .027 129 / .94) 42%, oklch(.977 .027 129 / .22) 65%, transparent 79%), url("puer-tea-mountains.webp?v=68fbdfae95cc");
-  background-position: center, right 44%;
+  background-image: linear-gradient(90deg, oklch(.978 .027 129) 0 30%, oklch(.977 .027 129 / .94) 42%, oklch(.977 .027 129 / .18) 62%, transparent 73%), url("zelian-exterior.webp?v=d8951b122767");
+  background-position: center, right 16%;
   background-size: 100% 100%, max(70%, 690px) auto;
 }
 .hero-copy { min-width: 0; max-width: 760px }
@@ -303,9 +303,6 @@ h1 { font-size: 15px; line-height: 1.2; font-weight: 730 }
 .section-foot { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.55 }
 
 .workspace-foot { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px 20px; margin: 0 clamp(18px, 3vw, 46px); padding: 14px 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px }
-.photo-credits summary { cursor: pointer; width: fit-content; margin-left: auto }
-.photo-credits p { margin-top: 6px; line-height: 1.5 }
-.photo-credits a { color: var(--brand-strong); text-underline-offset: 2px }
 .mobile-nav { display: none }
 .route-view { min-height: calc(100dvh - 180px) }
 .route-header {
@@ -318,7 +315,7 @@ h1 { font-size: 15px; line-height: 1.2; font-weight: 730 }
   padding: 12px 22px 18px;
   border-radius: 14px;
   background: var(--brand-soft) no-repeat;
-  background-image: linear-gradient(90deg, oklch(.976 .022 138) 0 42%, oklch(.976 .022 138 / .93) 51%, oklch(.976 .022 138 / .1) 77%, transparent 87%), url("dai-garden.webp?v=4754d8753db6");
+  background-image: linear-gradient(90deg, oklch(.976 .022 138) 0 42%, oklch(.976 .022 138 / .93) 51%, oklch(.976 .022 138 / .1) 77%, transparent 87%), url("zelian-garden.webp?v=43f60fe8968a");
   background-size: 100% 100%, auto 260px;
   background-position: center, right 47%;
 }
@@ -423,7 +420,6 @@ h1 { font-size: 15px; line-height: 1.2; font-weight: 730 }
   .metric-change { font-size: 11px }
   #app-main { padding-bottom: 26px }
   .workspace-foot { display: grid; margin-inline: 16px; padding-bottom: calc(96px + env(safe-area-inset-bottom)) }
-  .photo-credits summary { margin-left: 0 }
   .mobile-nav {
     position: fixed;
     z-index: 3;
@@ -445,13 +441,13 @@ h1 { font-size: 15px; line-height: 1.2; font-weight: 730 }
   .nav-item svg { width: 19px; height: 19px }
   .nav-item:hover { background: var(--surface-tint); color: var(--brand-strong) }
   .nav-item[aria-current="page"] { background: var(--brand-soft); color: var(--brand-strong) }
-  .route-header { min-height: 147px; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 6px; padding: 8px 14px 13px; background-position: center, right 45%; background-size: 100% 100%, auto 185px; background-image: linear-gradient(90deg, oklch(.976 .022 138) 0 37%, oklch(.976 .022 138 / .92) 52%, oklch(.976 .022 138 / .12) 90%), url("dai-garden.webp?v=4754d8753db6") }
+  .route-header { min-height: 147px; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 6px; padding: 8px 14px 13px; background-position: center, right 60%; background-size: 100% 100%, auto 165px; background-image: linear-gradient(90deg, oklch(.976 .022 138) 0 38%, oklch(.976 .022 138 / .91) 52%, oklch(.976 .022 138 / .12) 90%), url("zelian-garden.webp?v=43f60fe8968a") }
   .back-link { grid-column: 1 / -1; min-height: 40px; justify-self: start; margin-left: -7px }
   .route-heading { grid-column: 1; grid-row: 2 }
   .route-heading h2 { font-size: 23px }
   .route-tools { grid-column: 1; grid-row: 3; align-self: start }
   .route-tools:empty { display: none }
-  .hero { min-height: 186px; padding: 17px 15px; border-radius: 13px; background-position: center, right 45%; background-size: 100% 100%, auto 100%; background-image: linear-gradient(90deg, oklch(.978 .027 129) 0 30%, oklch(.977 .027 129 / .96) 48%, oklch(.977 .027 129 / .14) 94%), url("puer-tea-mountains.webp?v=68fbdfae95cc") }
+  .hero { min-height: 186px; padding: 17px 15px; border-radius: 13px; background-position: center, left 70px center; background-size: 100% 100%, auto 100%; background-image: linear-gradient(90deg, oklch(.978 .027 129) 0 32%, oklch(.977 .027 129 / .93) 51%, oklch(.977 .027 129 / .1) 90%), url("zelian-exterior.webp?v=d8951b122767") }
   .hero h2 { font-size: 35px }
   .hero-copy { max-width: min(100%, 300px) }
   .hero p { font-size: 13px }
@@ -482,6 +478,9 @@ h1 { font-size: 15px; line-height: 1.2; font-weight: 730 }
 }
 @media (hover: hover) {
   .count:hover, .entry:hover, .mrow:hover, .side-item:hover, .nav-item:hover { transform: translateY(-1px) }
+}
+@media (max-width: 350px) {
+  .hero { background-position: center, left 42px center }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important }
@@ -570,12 +569,7 @@ const diff = (p,rev=false) => p==null ? '<span class="dim">—</span>' : '<span 
       <nav id="mobile-nav" class="mobile-nav" aria-label="快捷导航"></nav>
       <footer class="workspace-foot">
         <span>缘中楼经营看板 · 北京时间</span>
-        <details class="photo-credits">
-          <summary>风景摄影署名</summary>
-          <p>茶园 · <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Tea_Plantations_around_Yixiang,_Pu%27er_01.jpg">CatOnMars / Wikimedia Commons</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-          <p>橄榄坝傣家民居 · <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Daihouse.jpg">Chlukoe / Wikimedia Commons</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
-          <p>两图均调整亮度、色彩与显示裁切，图像沿用原许可。</p>
-        </details>
+        <span>背景照片 · 择恋酒店实拍</span>
       </footer>
     </div>
   </div>
