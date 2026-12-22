@@ -7,6 +7,7 @@ function locked(hint,retry=false){
 async function check(manual=false){
   if(!keyHandle||checking)return;
   checking=true;
+  if(manual)inform("正在检查网站报表…");
   lastAttempt=Date.now();
   const stop=new AbortController(), timeout=setTimeout(()=>stop.abort(),15000);
   let loaded=false;
@@ -19,13 +20,13 @@ async function check(manual=false){
     loaded=true;
     if(file===version&&d){
       if(shown!==cnDate())render();
-      if(manual)inform('没有新发布的报表，最新订单请到来客查看');
+      if(manual)inform('没有新发布的报表');
     }else{
       const pack=JSON.parse(file);
       if(pack.v!==1)throw Error('version');
       const buffer=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(pack.iv),additionalData:new TextEncoder().encode('report-reader-v1')},keyHandle,decode(pack.ct));
       const obj=JSON.parse(new TextDecoder().decode(buffer));
-      if(!obj.data?.reports?.report7||!obj.updatedAt||!obj.data.links)throw Error('format');
+      if(!obj.data?.reports?.report7||!obj.updatedAt||obj.data.isLive!==false||!obj.data.sales?.items||!obj.data.goods)throw Error('format');
       if(d&&Object.keys({...queue,goods:1,sales:1,report1:1,report7:1,report30:1}).some(k=>Date.parse(stamp(k))>Date.parse(obj.updatedAt[k]||obj.data.snapshotAt)))throw Error('old');
       const hadReport=!!d;
       const old=d,oldTimes=updatedAt;
@@ -36,6 +37,7 @@ async function check(manual=false){
     }
     $('offline').hidden=true;
   }catch{
+    if(manual)inform('未能读取报表，请检查网络或稍后再试');
     if(d&&shown!==cnDate())render();
     if(d){
       $('offline').hidden=false;
