@@ -182,39 +182,18 @@ const shortMoney=n=>n==null?'—':'¥'+num(n/100,n%100===0?0:2);
 const selected=(key,label,on)=>'<button data-action="'+key+'" aria-pressed="'+on+'">'+label+'</button>';
 const stampText=k=>stamp(k).slice(0,4)===cnDate().slice(0,4)?time(stamp(k)):stamp(k).slice(0,16).replace('T',' ');
 const safeStatus=['全部','已入住','已离店','已取消','已退款','待入住'];
-const drawLandscape=()=>`<svg class="landscape" viewBox="0 0 220 154" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-  <circle cx="162" cy="45" r="20" fill="#eccb8d"/>
-  <path fill="#649082" d="M48 119Q79 72 100 74T156 55Q179 35 192 41Q208 43 220 26V154H12Z"/>
-  <path fill="#427869" d="M0 145C48 137 78 83 107 87S148 69 176 68S204 59 220 49V154H0Z"/>
-  <path fill="#2c6659" d="M60 154Q93 117 131 108T186 88Q202 73 220 75V154Z"/>
-  <g fill="none" stroke="#acd0b1" stroke-width=".85" opacity=".62">
-   <path d="M78 90Q94 74 114 76Q129 76 158 56T192 47Q209 47 220 36"/>
-   <path d="M38 137Q93 85 106 92T151 81T193 70Q211 65 220 56M51 135Q91 95 111 97T166 80T205 69L220 63"/>
-   <path d="M75 150Q99 118 143 112T189 93Q209 80 220 83M89 154Q104 125 151 116T190 99Q206 87 220 91M108 151Q116 128 154 122T193 105Q205 96 220 96"/>
-  </g>
-  <g fill="#17493f" stroke="#eed7a1" stroke-width="1.15" stroke-linejoin="round">
-    <path d="M157 117V94H197V117ZM150 96Q165 95 177 81Q188 95 204 96Z"/>
-    <path d="M166 88V76H188V88L177 81ZM160 77Q171 76 177 66Q183 76 194 77Z"/>
-    <path d="M177 62V67M160 99H194M164 100V116M171 100V115M184 100V115M191 100V115M177 77V80"/>
-  </g>
-  <path fill="#17493f" d="M0 154C32 153 77 131 116 133S155 113 182 113Q210 115 220 102V154Z"/>
-  <path fill="none" stroke="#d3c49c" stroke-linecap="round" stroke-width="1.1" d="M27 151Q80 131 104 136T161 118Q178 110 193 113T220 106M121 43q4 -1 7 2 2 -5 6 -6M102 55q3 -1 6 1 2 -4 5 -5"/>
-</svg>`;
 function report(){
-  const r=d.reports['report'+day], [money,change,nights]=r.metrics[3];
-  const fresh=r.end===cnDate(-1);
+  const r=d.reports['report'+day];
   const tabs=periods.map(n=>selected('period'+n,n===1?(d.reports.report1.end===cnDate(-1)?'昨日':'单日'):n+'日',day===n)).join('');
-  const edge=(localKeys.has('report'+day)?'本机 · ':'')+period(r)+(fresh?'':' · 历史');
-  const big=btn('metric3',drawLandscape()+
-    '<span class="hero-label">核销金额'+arrow+'</span><strong class="hero-amount'+(amount(money).length>11?' long':'')+'">'+amount(money)+'</strong>'+
-    '<span class="compare">较上期 '+diff(change)+'</span>'+
-    '<span class="hero-bottom"><span>核销间夜 <b>'+num(nights)+'</b></span><span>'+edge+'</span></span>','hero');
-  const rest=[0,1,2,4].map(i=>{
+  const fresh=r.end===cnDate(-1);
+  const edge=(localKeys.has('report'+day)?'本机导入 · ':'')+period(r)+(fresh?'':' · 历史');
+  const rows=[0,1,2,3,4].map(i=>{
     const [fen,delta,count]=r.metrics[i];
-    return btn('metric'+i,'<span>'+metricNames[i]+'</span><b>'+shortMoney(fen)+'</b><span>'+num(count)+'</span>'+diff(delta,i===4)+arrow,'mrow');
+    return btn('metric'+i,'<span class="metric-label">'+metricNames[i]+'<small>'+num(count)+' 间夜</small></span><b class="metric-amount">'+amount(fen)+'</b><span class="metric-change">'+diff(delta,i===4)+'</span>'+arrow,'mrow'+(i===3?' is-focus':''));
   }).join('');
-  return '<section class="finance"><div class="heading"><h2>经营概览</h2><div class="tabs" role="group" aria-label="经营周期">'+tabs+'</div></div>'+big+
-    '<div class="measure"><div class="mrow labels"><span>指标</span><span>金额</span><span>间夜</span><span>金额环比</span></div>'+rest+'</div></section>';
+  return '<section class="finance"><div class="section-head"><div><h2>经营概览</h2><p>'+edge+'</p></div><div class="tabs" role="group" aria-label="经营周期">'+tabs+'</div></div>'+ 
+    '<div class="metric-paper"><div class="metric-head"><span>指标 / 间夜</span><span>金额</span><span>环比</span><span aria-hidden="true"></span></div>'+rows+'</div>'+ 
+    '<p class="section-foot">环比按前一等长周期计算。核销金额与结算到账分别统计。</p></section>';
 }
 function actionRow(key,symbol,title,sub,value,emphasis=false){
   return btn(key,'<span class="tile">'+icon(symbol)+'</span><span class="row-name">'+title+'<small>'+sub+'</small></span><strong>'+value+'</strong>'+arrow,'entry'+(emphasis?' alert':''));
@@ -222,34 +201,38 @@ function actionRow(key,symbol,title,sub,value,emphasis=false){
 function attention(){
   const g=d.goods, count=d.sales.items.length;
   const checked=d.after>0&&d.afterNotes?.length===d.after;
-  const qc=['today','new','waiting'].map(k=>btn(k,'<span>'+dated(k)+'</span><strong aria-label="'+num(d[k])+' 笔">'+num(d[k])+'</strong>','count'+(d[k]?' hot':''))).join('');
+  const qc=['today','new','waiting','total'].map(k=>btn(k,'<span>'+dated(k)+'</span><strong aria-label="'+num(d[k])+' 笔">'+num(d[k])+'</strong><small>查看记录</small>','count'+(d[k]?' hot':''))).join('');
   const as=actionRow('after','back','取消与退款',marked('after')?'本机已核对':checked?'平台已处理':(d.after?'需核对处理结果':'暂无记录'),num(d.after)+' 条',!!d.after&&!checked&&!marked('after'));
   const all=Object.keys(queue);
-  const at=new Set(all.map(stamp)).size===1?stampText('today')+(localKeys.has('today')?' 本机':' 快照'):'分项时间与来源';
-  return '<section class="review"><div class="heading"><h2>酒店预约</h2>'+btn('source',icon('clock')+at+arrow)+'</div>'+
-    '<div class="paper"><div class="counts">'+qc+'</div>'+btn('orders','<span>预约记录</span><span>共 '+num(d.total)+' 笔'+arrow+'</span>','total')+as+'</div></section>'+
-    '<section class="focus"><div class="heading"><h2>跟进事项</h2>'+btn('follow',icon('note')+'已核对 '+Object.keys(followFields).filter(marked).length+' 项'+arrow)+'</div><div class="paper rows">'+
-      actionRow('sales','calendar','已付未预约',marked('sales')?'本机已核对':num(sum('nights'))+' 晚 · 实付 '+amount(sum('fen')),num(count)+' 笔',count>0&&!marked('sales'))+
-      actionRow('goods','shop','团购商品',marked('goods')?'本机已核对':'在售 '+num(g.listed)+' 件 · 已下架 '+num(g.off)+' 件',g.warning?num(g.warning)+' 件将下架':g.rejected?num(g.rejected)+' 件驳回':'查看',!!(g.warning||g.rejected)&&!marked('goods'))+
+  const at=new Set(all.map(stamp)).size===1?stampText('today')+(localKeys.has('today')?' · 本机导入':' · 网站快照'):'分项记录时间不同';
+  return '<section class="review"><div class="section-head"><div><h2>酒店预约</h2><p>记录 '+at+'</p></div>'+btn('orders','全部记录 '+arrow,'section-link')+'</div>'+ 
+    '<div class="queue-paper"><div class="counts">'+qc+'</div>'+as+'</div></section>'+ 
+    '<section class="focus"><div class="section-head"><div><h2>经营跟进</h2><p>需要查看的事项</p></div>'+btn('follow','本机跟进 '+icon('arrow'),'section-link')+'</div><div class="paper rows">'+ 
+      actionRow('sales','calendar','已付未预约',marked('sales')?'本机已核对':num(sum('nights'))+' 晚 · 实付 '+amount(sum('fen')),num(count)+' 笔',count>0&&!marked('sales'))+ 
+      actionRow('goods','shop','团购商品',marked('goods')?'本机已核对':'在售 '+num(g.listed)+' 件 · 已下架 '+num(g.off)+' 件',g.warning?num(g.warning)+' 件将下架':g.rejected?num(g.rejected)+' 件驳回':'查看',!!(g.warning||g.rejected)&&!marked('goods'))+ 
     '</div></section>';
 }
 function render(){
   const content=attention()+report();
   document.title=d.store+' · 经营看板';
   document.querySelector('h1').textContent=d.store;
-  $('tools').innerHTML=btn('source',(localKeys.size?'含本机导入':'网站快照')+' · 未直连'+icon('info'),'status');
+  $('tools').innerHTML=btn('source',icon('clock')+'数据说明'+arrow,'status');
   const dock=[['new','note','新订变更'],['stays','bed','入住跟进'],['voucher','scan','普通券'],['update','refresh','更新数据']];
-  $('desk').innerHTML=(deviceWarning?note(deviceWarning):'')+'<div class="layout">'+content+'</div><footer>抖音来客 · 全部门店<span>北京时间</span></footer>'+
+  const dataLabel=localKeys.size?'网站快照，含本机导入':'已发布的加密报表';
+  $('desk').innerHTML=(deviceWarning?note(deviceWarning):'')+ 
+    '<div class="page-heading"><div><h2>经营总览</h2><p>'+d.store+' · 北京时间</p></div>'+btn('refresh',icon('refresh')+'检查报表','refresh-button')+'</div>'+ 
+    '<section class="sync-banner" aria-label="数据连接状态"><span class="sync-symbol">'+icon('info')+'</span><div class="sync-copy"><strong>来客自动同步未接通</strong><p>'+dataLabel+' · 预约数据 '+stampText('today')+'</p></div>'+btn('source','状态详情'+arrow,'sync-detail')+'</section>'+ 
+    '<div class="layout">'+content+'</div><footer><span>'+d.store+' · 只读经营看板</span><span>北京时间</span></footer>'+ 
     '<nav aria-label="快捷操作"><div class="wrap">'+dock.map(([k,ic,t])=>btn(k,icon(ic)+t,'nav-item')).join('')+'</div></nav>';
   if($('sheet').open&&sheetKey!=='input')details(sheetKey,true);
   shown=cnDate();
 }
 const labelOf=k=>({...queue,stays:'入住跟进',sales:'预售订单',goods:'团购商品',report1:'单日经营',report7:'7 日经营',report30:'30 日经营'})[k];
-const sourceOf=k=>(localKeys.has(k)?'本机导入':'网站记录')+' · '+stampText(k);
+const sourceOf=k=>(localKeys.has(k)?'本机导入':'网站快照')+' · '+stampText(k);
 function updatePanel(){
   const entries=[...localKeys];
-  return caption('网站在前台每分钟检查新版。来客自动取数尚未开通。')+
-    actionRow('refresh','refresh','检查网站报表','获取已发布的新数据','')+
+  return caption('此按钮只检查网站是否发布了新版加密报表，不会从抖音来客请求订单或经营数据。')+
+    actionRow('refresh','refresh','检查网站报表','重新读取已发布的数据','')+
     actionRow('input','phone','粘贴来客汇总','更新本机预约统计或经营概览','')+
     actionRow('source','clock','各项数据来源','查看记录时间与接入情况','')+
     (entries.length?'<h3>本机导入</h3>'+entries.map(k=>fact(labelOf(k),stampText(k))).join(''):'')+
