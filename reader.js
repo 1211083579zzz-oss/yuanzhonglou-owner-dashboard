@@ -2,7 +2,7 @@
 
 // Shared page-shell and route rendering. Business data and interaction state stay in reader.js.
 globalThis.OwnerViews = Object.freeze({
-  renderShell({store, route, navRoute=route, routeNames, tools, side, mobile, home, railSource}) {
+  renderShell({store, route, sideRoute, mobileRoute, routeNames, tools, side, mobile, home, railSource}) {
     document.title=store+' · '+(route==='home'?'经营总览':(routeNames[route]||'经营详情'));
     document.querySelector('h1').textContent=store;
     document.getElementById('top-context').textContent=route==='home'?'老板经营看板':(routeNames[route]||'经营详情');
@@ -13,14 +13,18 @@ globalThis.OwnerViews = Object.freeze({
     document.getElementById('rail-source').innerHTML=railSource;
     document.getElementById('desk').hidden=route!=='home';
     document.getElementById('route-view').hidden=route==='home';
-    document.querySelectorAll('#side-nav [data-action],#mobile-nav [data-action]').forEach(item=>{
-      if(item.dataset.action===navRoute)item.setAttribute('aria-current','page');
-      else item.removeAttribute('aria-current');
-    });
+    for(const [id,current] of [['side-nav',sideRoute],['mobile-nav',mobileRoute]]){
+      document.querySelectorAll('#'+id+' [data-action]').forEach(item=>{
+        if(item.dataset.action===current)item.setAttribute('aria-current','page');
+        else item.removeAttribute('aria-current');
+      });
+    }
   },
   renderRoute({title, kicker, meta, body, actions, tools, keep}) {
     document.getElementById('desk').hidden=true;
     document.getElementById('route-view').hidden=false;
+    const back=document.getElementById('route-back-label');
+    if(back) back.textContent=history.state?.ownerRoute?'返回上一页':'返回总览';
     document.getElementById('route-title').textContent=title;
     document.getElementById('route-kicker').textContent=kicker;
     document.getElementById('route-meta').textContent=meta;
@@ -220,7 +224,7 @@ const stampText=k=>stamp(k).slice(0,4)===cnDate().slice(0,4)?time(stamp(k)):stam
 function updateReportCheck(at=Date.now()){
   siteCheckedAt=at;
   const el=$('sync-checked');
-  if(el)el.textContent='本站检查 '+new Date(at+28800000).toISOString().slice(11,16);
+  if(el)el.textContent=at?'上次检查 '+new Date(at+28800000).toISOString().slice(11,16):'正在检查';
 }
 const safeStatus=['全部','已入住','已离店','已取消','已退款','待入住'];
 function report(){
@@ -257,25 +261,26 @@ function attention(){
 function render(){
   const content=attention()+report();
   const side=[['home','chart','经营总览'],['orders','calendar','预约记录'],['stays','bed','入住跟进'],['sales','note','预售订单'],['goods','shop','团购商品'],['follow','check','经营跟进'],['voucher','scan','团购券说明'],['source','clock','数据与接入']];
-  const dock=[['home','chart','总览'],['orders','calendar','预约'],['stays','bed','入住'],['source','clock','数据']];
-  const navRoute=['today','new','waiting','after','total'].includes(activeRoute)?'orders':/^metric[0-4]$/.test(activeRoute)?'home':['update','input','previewData'].includes(activeRoute)?'source':activeRoute;
-  const dataLabel=localKeys.size?'网站快照，含本机导入':'已发布的加密报表';
+  const dock=[['home','chart','总览'],['orders','calendar','预约'],['business','shop','经营'],['more','note','更多']];
+  const sideRoute=['today','new','waiting','after','total'].includes(activeRoute)?'orders':/^metric[0-4]$/.test(activeRoute)?'home':['update','input','previewData'].includes(activeRoute)?'source':activeRoute;
+  const mobileRoute=['sales','goods','follow'].includes(sideRoute)?'business':['source','voucher'].includes(sideRoute)?'more':sideRoute==='stays'?'orders':sideRoute;
+  const dataLabel=localKeys.has('today')?'预约含本机导入':'网站快照';
   const home=(deviceWarning?note(deviceWarning):'')+ 
-    '<section class="hero"><div class="hero-copy"><span class="hero-kicker">'+escapeText(d.store)+' · 老板经营看板</span><h2 id="page-title">把经营重点，一页看清</h2><p>预约、交易和商品状态，帮助你更快判断今天该关注什么。</p><div class="hero-detail"><span>'+dataLabel+'</span><span>预约记录 '+stampText('today')+'</span></div></div><div class="hero-actions">'+btn('refresh',icon('refresh')+'检查报表','refresh-button')+'<small id="sync-checked">本站检查中</small></div></section>'+ 
-    '<section class="sync-status" aria-label="数据连接状态"><span class="status-mark">'+icon('info')+'</span><div class="sync-copy"><strong>当前页面展示已发布报表</strong><p>抖音来客尚未直连本站 · 不会自动拉取新订单，也不能提交平台操作。</p><div class="sync-meta"><span>本站每分钟检查已发布版本</span><span>数据时间 '+stampText('today')+'</span></div></div>'+btn('source','查看数据说明'+arrow,'sync-detail')+'</section>'+ 
+    '<section class="hero"><div class="hero-copy"><span class="hero-kicker">老板经营看板</span><h2 id="page-title" tabindex="-1">经营总览</h2><p>预约、交易与商品，随时查阅。</p><div class="hero-detail"><span>'+dataLabel+'</span><span>预约数据截至 '+stampText('today')+'</span></div></div></section>'+
+    '<section class="sync-status" aria-label="数据连接状态"><span class="status-mark">'+icon('info')+'</span><div class="sync-copy"><strong>抖音来客尚未直连</strong><p>本站每分钟检查报表版本，平台数据和核销状态以抖音来客为准。</p><div class="sync-meta"><span id="sync-checked">正在检查</span>'+(localKeys.size?'<span>含本机导入</span>':'')+'</div></div><div class="sync-actions">'+btn('refresh',icon('refresh')+'检查报表','refresh-button')+btn('source','数据说明'+arrow,'sync-detail')+'</div></section>'+
     '<div class="layout">'+content+'</div>';
   OwnerViews.renderShell({
-    store:d.store,route:activeRoute,navRoute,routeNames,
+    store:d.store,route:activeRoute,sideRoute,mobileRoute,routeNames,
     tools:btn('source',icon('clock')+'数据说明'+arrow,'status'),
     side:side.map(([key,ic,label])=>btn(key,icon(ic)+label,'side-item')).join(''),
     mobile:dock.map(([key,ic,label])=>btn(key,icon(ic)+label,'nav-item')).join(''),
     home,railSource:'<strong><span class="owner-dot"></span>报表只读</strong><p>记录时间 '+stampText('today')+'<br>平台操作请在来客完成</p>'
   });
-  updateReportCheck(siteCheckedAt||Date.now());
-  if(activeRoute!=='home'&&(activeRoute!=='input'||!$('content').innerHTML))details(activeRoute,true,false);
+  updateReportCheck(siteCheckedAt);
+  if(activeRoute!=='home'&&(activeRoute!=='input'||!$('paste')))details(activeRoute,true);
   shown=cnDate();
 }
-const routeNames={orders:'预约记录',total:'预约记录',today:'今日待入住',new:'新订与变更',waiting:'全部待入住',after:'取消与退款',stays:'入住跟进',sales:'预售订单',goods:'团购商品',source:'接入状态',voucher:'团购券说明',follow:'经营跟进',update:'本机导入',input:'导入汇总',previewData:'核对本机更新',metric0:'成交明细',metric1:'预约明细',metric2:'在店明细',metric3:'核销明细',metric4:'退款明细'};
+const routeNames={orders:'预约记录',total:'预约记录',today:'今日待入住',new:'新订与变更',waiting:'全部待入住',after:'取消与退款',stays:'入住跟进',business:'经营管理',sales:'预售订单',goods:'团购商品',follow:'经营跟进',more:'更多功能',source:'接入状态',voucher:'团购券说明',update:'本机导入',input:'导入汇总',previewData:'核对本机更新',metric0:'成交明细',metric1:'预约明细',metric2:'在店明细',metric3:'核销明细',metric4:'退款明细'};
 function routeUrl(key){
   const url=new URL(location.href);
   if(key==='home')url.searchParams.delete('view');else url.searchParams.set('view',key);
@@ -283,14 +288,24 @@ function routeUrl(key){
 }
 function routeFromUrl(){
   const value=new URL(location.href).searchParams.get('view')||'home';
+  if(value==='previewData'&&!pendingImport){
+    history.replaceState(history.state,'',routeUrl('input'));
+    return 'input';
+  }
   return Object.hasOwn(routeNames,value)?value:'home';
 }
-function navigate(key,{push=true,keep=false}={}){
+function navigate(key,{push=true}={}){
   if(!Object.hasOwn(routeNames,key)&&key!=='home')return;
+  if(key===activeRoute)return;
   if(push&&key!==activeRoute)history.pushState({ownerRoute:key},'',routeUrl(key));
   activeRoute=key;
+  orderFilter=0;saleSort=0;
+  if(key!=='previewData')pendingImport=null;
+  // Entering the input route always starts a fresh form. Polling a report preserves the current form.
+  if(key==='input')$('content').innerHTML='';
   render();
-  if(!keep)window.scrollTo?.(0,0);
+  window.scrollTo?.(0,0);
+  $(key==='home'?'page-title':'route-title')?.focus?.({preventScroll:true});
 }
 const labelOf=k=>({...queue,stays:'入住跟进',sales:'预售订单',goods:'团购商品',report1:'单日经营',report7:'7 日经营',report30:'30 日经营'})[k];
 const sourceOf=k=>(localKeys.has(k)?'本机导入':'网站快照')+' · '+stampText(k);
@@ -373,6 +388,7 @@ function orders(){
   const filters=choices.map(({text,i,n})=>selected('filter'+i,text+' '+n,orderFilter===i)).join('');
   const items=subset.map(b=>'<div class="visit"><span>'+escapeText(b.arrival.replace('-','/'))+'</span><span>'+escapeText(b.departure.replace('-','/'))+'</span><b class="'+(b.status==='已入住'?'good':'')+'">'+escapeText(b.status)+'</b></div>').join('');
   return caption(sourceOf('total')+' · 全部预约 '+num(d.total)+' 笔')+
+    '<div class="paper route-links">'+actionRow('stays','bed','入住跟进','查看待入住和已入住记录','查看')+'</div>'+
     (data.length?'<p>以下为来客列表首页的 '+num(data.length)+' 笔，按原顺序显示。</p><div class="chips" role="group" aria-label="筛选预约">'+filters+'</div><div class="visit labels"><span>到店</span><span>离店</span><span>平台状态</span></div>'+items:note('本期仅收录预约数量，尚无逐笔明细。'))+
     caption('日期为原预约月日，入住状态与实际核销分开统计。');
 }
@@ -392,11 +408,23 @@ function metric(i){
     return '<div class="compare-row"><h3>'+n+' 日 · '+period(r)+'</h3>'+fact('金额',amount(m[0])+'　'+diff(m[1],i===4))+fact('间夜',num(m[2])+'　'+diff(m[3],i===4))+'</div>';
   }).join('')+caption('环比与前一个等长周期比较。各周期重叠，不能相加。');
 }
-function details(key,keep=false,push=true){
+function details(key,keep=false){
   let body='',title=dated(key);
   if(!keep){orderFilter=0;saleSort=0;}
   if(key!=='previewData')pendingImport=null;
-  if(key==='orders'||key==='total'){
+  if(key==='business'){
+    title='经营管理';
+    body=caption('查看预售订单、商品状态和本机跟进。数据来自已发布报表。')+
+      actionRow('sales','calendar','预售订单','已付款但尚未预约的订单',num(d.sales.items.length)+' 笔')+
+      actionRow('goods','shop','团购商品','上架、审核与违规下架状态',num(d.goods.warning||0)+' 件提醒',d.goods.warning>0)+
+      actionRow('follow','check','经营跟进','记录本机查看进度','打开');
+  }else if(key==='more'){
+    title='更多功能';
+    body=caption('查看接入状态、团购券说明，或在本机更新汇总。')+
+      actionRow('source','clock','数据来源与更新时间','平台连接状态与各栏目时间','查看')+
+      actionRow('voucher','scan','团购券说明','平台核销规则与到店核对','查看')+
+      actionRow('update','phone','本机导入汇总','只保存到当前浏览器，不更新平台','打开');
+  }else if(key==='orders'||key==='total'){
     title='预约记录'; body=orders();
   }else if(key==='sales'){
     title='已付未预约';body=sales();
@@ -460,8 +488,6 @@ function details(key,keep=false,push=true){
       note(d[key]?'本报表只收录该项数量。入住前请核对实际到店与取消、退款情况。':'本次核对没有'+text+'的预约。')+
       (key==='new'?'':caption('适用新预售券规则的酒店订单由平台在离店次日自动核销。具体以订单规则和平台记录为准。'));
   }else return;
-  if(push&&key!==activeRoute)history.pushState({ownerRoute:key},'',routeUrl(key));
-  activeRoute=key;
   const track=Object.hasOwn(followFields,key);
   const age=(Date.now()-Date.parse(stamp('today')))/60000;
   const old=key==='stays'&&(stamp('today').slice(0,10)!==cnDate()||(age>=0&&age>15));
@@ -473,7 +499,7 @@ function details(key,keep=false,push=true){
     key==='previewData'?btn('input','重新粘贴','btn light')+btn('applyImport','保存到本机','btn primary'):
     extra+(track?(old?btn('update','本机导入','btn primary'):btn('mark',marked(key)?'撤回标记':'标记已核对','btn primary')):'');
   OwnerViews.renderRoute({
-    title,kicker:key==='source'?'数据说明':key.startsWith('report')?'经营表现':'经营详情',
+    title,kicker:key==='source'?'数据说明':/^metric/.test(key)?'经营数据':key==='orders'||key==='stays'?'预约与入住':'缘中楼经营看板',
     meta:Object.hasOwn(queue,key)?sourceOf(key):['orders','total','stays'].includes(key)?sourceOf('total'):key==='sales'?sourceOf('sales'):key==='goods'?sourceOf('goods'):'',
     body:content,actions,tools:key==='source'?btn('refresh',icon('refresh')+'检查报表','status'):'',keep
   });
@@ -498,14 +524,14 @@ document.addEventListener('click',e=>{
   }else if(/^filter[0-5]$/.test(key)||/^sort[0-2]$/.test(key)){
     if(key.startsWith('filter'))orderFilter=Number(key.slice(-1));
     else saleSort=Number(key.slice(-1));
-    details(activeRoute,true,false);
+    details(activeRoute,true);
     $('content').scrollTop=0;
-  }else if(key==='home')return navigate('home');
-  else return details(key);
+  }else return navigate(key);
   document.querySelector('[data-action="'+key+'"]')?.focus?.({preventScroll:true});
 });
 window.addEventListener('popstate',()=>{
   activeRoute=routeFromUrl();
+  orderFilter=0;saleSort=0;
   if(activeRoute!=='previewData')pendingImport=null;
   if(d)render();
 });
