@@ -194,7 +194,7 @@ function report(){
   const edge=(localKeys.has('report'+day)?'本机导入 · ':'')+period(r)+(fresh?'':' · 历史');
   const rows=[0,1,2,3,4].map(i=>{
     const [fen,delta,count]=r.metrics[i];
-    return btn('metric'+i,'<span class="metric-label">'+metricNames[i]+'<small>'+num(count)+' 间夜</small></span><b class="metric-amount">'+amount(fen)+'</b><span class="metric-change">'+diff(delta,i===4)+'</span>'+arrow,'mrow'+(i===3?' is-focus':''));
+    return btn('metric'+i,'<span class="metric-label"><span>'+metricNames[i]+'</span><small>'+num(count)+' 间夜</small></span><b class="metric-amount">'+amount(fen)+'</b><span class="metric-change">'+diff(delta,i===4)+'</span>'+arrow,'mrow m'+i+(i===3?' is-focus':''));
   }).join('');
   return '<section class="finance"><div class="section-head"><div><h2>经营概览</h2><p>'+edge+'</p></div><div class="tabs" role="group" aria-label="经营周期">'+tabs+'</div></div>'+ 
     '<div class="metric-paper"><div class="metric-head"><span>指标 / 间夜</span><span>金额</span><span>环比</span><span aria-hidden="true"></span></div>'+rows+'</div>'+ 
@@ -206,7 +206,7 @@ function actionRow(key,symbol,title,sub,value,emphasis=false){
 function attention(){
   const g=d.goods, count=d.sales.items.length;
   const checked=d.after>0&&d.afterNotes?.length===d.after;
-  const qc=['today','new','waiting','total'].map(k=>btn(k,'<span>'+dated(k)+'</span><strong aria-label="'+num(d[k])+' 笔">'+num(d[k])+'</strong><small>查看记录</small>','count'+(d[k]?' hot':''))).join('');
+  const qc=['today','new','waiting','total'].map(k=>btn(k,'<span>'+dated(k)+'</span><strong aria-label="'+num(d[k])+' 笔">'+num(d[k])+'</strong><small>查看记录</small>','count q-'+k+(d[k]?' hot':''))).join('');
   const as=actionRow('after','back','取消与退款',marked('after')?'本机已核对':checked?'平台已处理':(d.after?'需核对处理结果':'暂无记录'),num(d.after)+' 条',!!d.after&&!checked&&!marked('after'));
   const all=Object.keys(queue);
   const at=new Set(all.map(stamp)).size===1?stampText('today')+(localKeys.has('today')?' · 本机导入':' · 网站快照'):'分项记录时间不同';
@@ -225,7 +225,7 @@ function render(){
   const dock=[['new','note','预约队列'],['stays','bed','入住记录'],['voucher','scan','验券说明'],['update','phone','本机导入']];
   const dataLabel=localKeys.size?'网站快照，含本机导入':'已发布的加密报表';
   $('desk').innerHTML=(deviceWarning?note(deviceWarning):'')+ 
-    '<div class="page-heading"><div><h2>经营总览</h2><p>'+d.store+' · 北京时间</p></div>'+btn('refresh',icon('refresh')+'检查报表','refresh-button')+'</div>'+ 
+    '<div class="page-heading hero-heading"><div class="hero-copy"><span class="hero-kicker">'+escapeText(d.store)+' · 老板经营看板</span><h2>经营总览</h2><p>预约、交易与商品风险，集中查看</p></div>'+btn('refresh',icon('refresh')+'检查最新快照','refresh-button')+'</div>'+ 
     '<section class="sync-banner" aria-label="数据连接状态"><span class="sync-symbol">'+icon('info')+'</span><div class="sync-copy"><strong>抖音来客尚未接入此网站</strong><p>'+dataLabel+' · 预约数据时间 '+stampText('today')+'</p><div class="sync-meta"><span>每分钟检查已发布报表</span><span id="sync-checked">本站检查中</span></div></div>'+btn('source','查看接入状态'+arrow,'sync-detail')+'</section>'+
     '<div class="layout">'+content+'</div><footer><span>'+d.store+' · 只读报表，不能提交平台操作</span><span>北京时间</span></footer>'+
     '<nav aria-label="快捷操作"><div class="wrap">'+dock.map(([k,ic,t])=>btn(k,icon(ic)+t,'nav-item')).join('')+'</div></nav>';
