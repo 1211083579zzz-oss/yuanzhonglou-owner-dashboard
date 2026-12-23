@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f3f7ff">
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-  <title>缘中楼 · 经营看板</title>
+  <title>缘缘抱团旅居 · 经营看板</title>
   <style>:root {
   color-scheme: light;
   --ink: #122142;
@@ -499,11 +499,14 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   .route-actions .btn { flex: 1 1 auto; padding-inline: 10px; font-size: .875rem }
   .route-actions .btn.primary { flex-grow: 2 }
 }
+@media (max-width: 420px) {
+  #top-context { display: none }
+}
 @media (max-width: 374px) {
   :root { --gutter: 10px; --pad: 13px }
   .brand { gap: 7px }
   .logo { width: 24px; height: 24px }
-  #top-context, .row-name small, .entry strong { font-size: .8125rem }
+  .row-name small, .entry strong { font-size: .8125rem }
   #top-context { padding-left: 7px }
   .hero { padding-inline: 15px; background-position: center,center,center,left 29vw top 36px }
   .hero-time em { font-size: .9375rem }
@@ -646,7 +649,7 @@ const diff = (p,rev=false) => p==null ? '<span class="dim">—</span>' : '<span 
     <div class="frame">
       <div class="brand">
         <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
-        <h1>缘中楼</h1><span id="top-context">经营看板</span>
+        <h1>缘缘抱团旅居</h1><span id="top-context">经营看板</span>
       </div>
       <nav id="side-nav" class="site-nav" aria-label="页面导航"></nav>
       <div id="tools"></div>
@@ -678,7 +681,7 @@ const diff = (p,rev=false) => p==null ? '<span class="dim">—</span>' : '<span 
   </footer>
   <nav id="mobile-nav" class="mobile-nav" aria-label="快捷导航"></nav>
   <div id="toast" role="status" hidden></div>
-  <script src="reader.js?v=7f5f54815210"></script>
+  <script src="reader.js?v=db90ba519478"></script>
   <script src="open.js?v=9a00a3ea239f"></script>
 </body>
 </html>

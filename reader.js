@@ -1,10 +1,12 @@
 'use strict';
 
 // Shared page-shell and route rendering. Business data and interaction state stay in reader.js.
+const appName='缘缘抱团旅居';
+const documentNames={sales:'已付未预约'};
 globalThis.OwnerViews = Object.freeze({
   renderShell({store, route, sideRoute, mobileRoute, routeNames, tools, side, mobile, home}) {
-    document.title=store+' · '+(route==='home'?'经营总览':(routeNames[route]||'经营详情'));
-    document.querySelector('h1').textContent=store;
+    document.title=appName+' · '+(route==='home'?'经营总览':(documentNames[route]||routeNames[route]||'经营详情'));
+    document.querySelector('h1').textContent=appName;
     document.getElementById('tools').innerHTML=tools;
     document.getElementById('side-nav').innerHTML=side;
     document.getElementById('mobile-nav').innerHTML=mobile;
