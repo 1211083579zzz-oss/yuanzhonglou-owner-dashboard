@@ -79,6 +79,18 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 const symbols={
+  table:'<path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/>',
+  chart:'<path d="M13 17V9"/><path d="M18 17V5"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/>',
+  notice:'<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  follow:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  voucher:'<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+  refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  jump:'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  calendar:'<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m16 20 2 2 4-4"/>',
+  remind:'<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+  moreMenu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
+  source:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/>',
   bed:'<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/>',
   new:'<path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/>',
   waiting:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/>',
@@ -87,7 +99,7 @@ const symbols={
   sales:'<path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M9 9h.01"/><path d="m15 9-6 6"/><path d="M15 15h.01"/>',
   goods:'<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/>',
   stays:'<path d="M11 20H2"/><path d="M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z"/><path d="M11 4H8a2 2 0 0 0-2 2v14"/><path d="M14 12h.01"/><path d="M22 20h-3"/>',
-  home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  home:'<path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>',
   orders:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
   business:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
   more:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>'
@@ -98,6 +110,19 @@ function symbolIcon(key){
 function topicIcon(key,fallback){
   return '<span aria-hidden="true" class="topic topic-'+key+'">'+(symbols[key]?symbolIcon(key):icon(fallback))+'</span>';
 }
+
+// Native disclosure keeps secondary desktop destinations one click away.
+function closeMenu(event){
+  const menu=document.querySelector('.more-menu[open]');
+  if(!menu)return;
+  if(event.key==='Escape'){
+    menu.open=false;
+    menu.querySelector('summary').focus();
+  }else if(!event.key&&!menu.contains(event.target))menu.open=false;
+}
+document.addEventListener('keydown',closeMenu);
+document.addEventListener('pointerdown',closeMenu);
+document.addEventListener('focusin',closeMenu);
 
 'use strict';
 
@@ -267,7 +292,7 @@ async function persistDevice(next){
 'use strict';
 // The owner report has no business write path. All controls work on the decrypted report.
 let d, updatedAt, day=7, activeRoute='home', shown='', checking=false, toastClock, siteCheckedAt=0;
-let orderFilter=0, saleSort=0;
+let orderFilter=0, saleSort=0, byNights=false, showList=false;
 const stamp=k=>updatedAt[k]||d.snapshotAt;
 const queue={today:'今日待入住',new:'新订与变更',waiting:'全部待入住',after:'取消与退款',total:'全部预约'};
 const metricNames=['成交','预约','在店','核销','退款'];
@@ -288,24 +313,65 @@ function updateReportCheck(at=Date.now()){
   if(el)el.textContent=at?'上次检查 '+new Date(at+28800000).toISOString().slice(11,16):'正在检查';
 }
 const safeStatus=['全部','已入住','已离店','已取消','已退款','待入住'];
+// Quantities in the source are fen and room nights. The chart alone uses shortened labels.
+const metricValue=(v,nights)=>nights?num(v):amount(v);
+function plotText(v,nights){
+  if(v==null)return '—';
+  const value=nights?v:v/100;
+  if(Math.abs(value)>=100000000)return num(value/100000000,1)+'亿';
+  if(Math.abs(value)>=10000)return num(value/10000,2)+'万';
+  if(!Number.isInteger(value)&&value<1000)return num(value,2);
+  return num(value);
+}
 function report(){
+  const field=byNights?2:0;
   const r=d.reports['report'+day];
   const tabs=periods.map(n=>selected('period'+n,n===1?(d.reports.report1.end===cnDate(-1)?'昨日':'单日'):n+'日',day===n)).join('');
   const edge=(localKeys.has('report'+day)?'本机导入 · ':'')+period(r)+(r.end===cnDate(-1)?'':' · 历史');
-  // Compare absolute amounts in this period. Refunds are separate from sales, not a share of them.
-  const peak=Math.max(0,...r.metrics.map(([fen])=>fen||0));
-  const rows=r.metrics.map(([fen,delta,count],i)=>{
-    const length=peak&&fen>0?100*fen/peak:0;
-    const bar='<span class="bar" aria-hidden="true"><i style="width:'+length.toFixed(3)+'%"></i></span>';
-    return btn('metric'+i,'<span class="metric-label">'+metricNames[i]+'</span>'+bar+
-      '<b class="metric-amount">'+amount(fen)+'</b><span class="metric-nights">'+num(count)+'<span> 间夜</span></span>'+
-      '<span class="metric-change">'+diff(delta,i===4)+'</span>'+arrow,'mrow m'+i);
-  }).join('');
-  const tall=r.metrics.some(([fen,delta,count])=>amount(fen).length>12||num(count).length>4||Math.abs(delta)>=1000);
-  return '<section class="finance'+(tall?' long-values':'')+'"><div class="section-head"><div><h2>经营概览</h2><p>'+edge+'</p></div>'+
-    '<div class="tabs" role="group" aria-label="经营周期">'+tabs+'</div></div>'+
-    '<div class="metric-head"><span>指标</span><span>金额</span><span>间夜</span><span>金额环比</span></div>'+rows+
+  const head='<div class="section-head"><div><h2>经营概览</h2><p>'+edge+'</p></div>'+
+    '<div class="tabs" role="group" aria-label="经营周期">'+tabs+'</div></div>';
+  const mode='<div class="plot-tools"><div role="group" class="units" aria-label="统计口径">'+
+    selected('unitMoney','金额',!byNights)+selected('unitNights','间夜',byNights)+'</div>'+
+    btn('toggleList',symbolIcon(showList?'chart':'table')+(showList?'看图表':'看明细'),'view-mode')+'</div>';
+  const tall=r.metrics.some(([fen,delta,count,roomDelta])=>amount(fen).length>12||num(count).length>4||Math.max(Math.abs(delta),Math.abs(roomDelta))>=1000);
+  const content=metricHighlights(r,field)+mode+(showList?metricList(r,field):metricPlot(r,field));
+  return '<section class="finance'+(tall?' long-values':'')+(byNights?' nights':'')+'">'+head+content+
     '<p class="section-foot">环比按前一等长周期计算。核销金额与结算到账分开统计。</p></section>';
+}
+function metricHighlights(r,field){
+  const label=byNights?'间夜':'金额';
+  const highlights=[0,3].map(i=>{
+    const row=r.metrics[i];
+    const value=metricValue(row[field],byNights);
+    return btn('metric'+i,'<span>'+metricNames[i]+label+arrow+'</span>'+
+      '<b class="'+(value.length>12?'smaller':'')+'">'+(byNights?value:value.replace('¥','<span>¥</span>').replace(/(\.\d{2})$/,'<span>$1</span>'))+'</b>'+
+      '<small>环比 '+diff(row[field+1],i===4)+'</small>','highlight');
+  }).join('');
+  return '<div class="highlights">'+highlights+'</div>';
+}
+function metricPlot(r,field){
+  const label=byNights?'间夜':'金额';
+  const peak=Math.max(0,...r.metrics.map(row=>row[field]||0));
+  const cols=r.metrics.map((row,i)=>{
+    const value=row[field];
+    const ratio=peak&&value>0?value/peak:0;
+    const exact=metricValue(value,byNights);
+    const compact=plotText(value,byNights);
+    const accessible=metricNames[i]+label+' '+exact;
+    return '<button data-action="metric'+i+'" class="plot-col" aria-label="'+escapeText(accessible)+'" title="'+escapeText(accessible)+'">'+
+      '<span class="plot-track"><span class="plot-fill" style="height:'+(100*ratio).toFixed(3)+'%">'+
+      '<span class="plot-value">'+compact+'</span></span></span><span class="plot-label">'+metricNames[i]+'</span></button>';
+  }).join('');
+  return '<div class="plot" role="group" aria-label="'+(byNights?'间夜数':'金额（元）')+'对比">'+cols+'</div>';
+}
+function metricList(r,field){
+  const columns=byNights?'<span>间夜</span><span>金额</span><span>间夜环比</span>':'<span>金额</span><span>间夜</span><span>金额环比</span>';
+  return '<div class="metric-head"><span>指标</span>'+columns+'</div>'+r.metrics.map((row,i)=>{
+    const money='<span class="metric-amount">'+amount(row[0])+'</span>';
+    const nights='<span class="metric-nights">'+num(row[2])+'<span> 间夜</span></span>';
+    return btn('metric'+i,'<span class="metric-label">'+metricNames[i]+'</span>'+(byNights?nights+money:money+nights)+
+      '<span class="metric-change">'+diff(row[field+1],i===4)+'</span>'+arrow,'mrow');
+  }).join('');
 }
 function actionRow(key,symbol,title,sub,value,emphasis=false){
   return btn(key,topicIcon(key,symbol)+'<span class="row-name">'+title+(sub?'<small>'+sub+'</small>':'')+'</span>'+
@@ -314,17 +380,36 @@ function actionRow(key,symbol,title,sub,value,emphasis=false){
 function reservations(){
   const all=Object.keys(queue);
   const mixed=new Set(all.map(stamp)).size!==1;
-  const origin=all.some(k=>localKeys.has(k))?'含本机导入':'网站快照';
-  const asOf=mixed?origin+' · 分项时间':'<span class="wide">预约数据截至</span><span class="narrow">'+origin+'</span> '+stampText('today');
+  const imported=all.some(k=>localKeys.has(k));
+  const origin=imported?'含本机导入':'预约快照';
+  const at=stampText('today');
+  const asOf=mixed?'各项时间分别标注':'<time aria-label="预约数据截至 '+escapeText(at)+'">'+
+    escapeText(at).replace(/^(\d\d)\/(\d\d) (\d\d:\d\d)$/,'$1月$2日 <em>$3</em>')+'</time>';
   const counts=['today','new','waiting','total'].map(k=>{
-    const label=dated(k);
     const timeLabel=mixed?'<small>'+stampText(k)+'</small>':'';
-    return btn(k,topicIcon(k==='today'?'bed':k)+
-      '<span class="count-label">'+label+arrow+'</span><strong aria-label="'+num(d[k])+' 笔">'+num(d[k])+'</strong>'+timeLabel,'count'+(mixed||d[k]>=1000?' large':''));
+    return btn(k,'<strong aria-label="'+num(d[k])+' 笔">'+num(d[k])+'</strong><span class="count-label">'+dated(k)+'</span>'+
+      timeLabel,'count'+(mixed||d[k]>=1000?' large':''));
   }).join('');
-  return '<section class="overview"><div class="hero"><h2 id="page-title" tabindex="-1">酒店预约</h2>'+
-    btn('source','<span class="hero-time">'+icon('clock')+asOf+'</span><span class="source-label">'+(mixed?'':'<span class="wide">'+origin+' · </span>')+'抖音来客尚未直连'+arrow+'</span>','hero-info')+
-    btn('orders','预约记录'+arrow,'booking-link')+'</div><div class="counts">'+counts+'</div></section>';
+  return '<div class="hero"><div><h2>经营总览</h2>'+btn('source','<span class="hero-time">'+asOf+'</span>'+
+    '<span class="source-label">'+origin+' · 抖音来客尚未直连'+arrow+'</span>','hero-info')+'</div></div>'+
+    '<section class="overview"><div class="section-head"><h2 id="page-title" tabindex="-1">酒店预约</h2>'+
+    btn('orders','预约记录'+arrow,'section-link')+'</div><div class="counts">'+counts+'</div>'+priority()+'</section>';
+}
+function priority(){
+  const {warning,rejected}=d.goods;
+  const count=d.sales.items.length;
+  const alerts=[
+    ['goods',warning, num(warning)+' 件团购商品即将下架'],
+    ['after',d.after&&d.afterNotes?.length!==d.after,num(d.after)+' 条取消与退款待核对'],
+    ['new',d.new,num(d.new)+' 笔新订与变更待核对'],
+    ['stays',d.today,dated('today')+' '+num(d.today)+' 笔'],
+    ['goods',rejected,num(rejected)+' 件团购商品审核驳回'],
+    ['sales',count,num(count)+' 笔预售已付款，尚未预约']
+  ];
+  const first=alerts.find(([key,flag])=>flag&&!marked(key));
+  if(!first)return '';
+  const [key,,line]=first;
+  return btn(key,symbolIcon('notice')+'<span>'+line+'</span>'+arrow,'priority'+(key==='goods'||key==='after'?' attention':''));
 }
 function goodsAlert(){
   const {warning,rejected}=d.goods;
@@ -346,8 +431,12 @@ function attention(){
     btn('follow','核对记录'+arrow,'section-link')+'</div>'+rows+'</section>';
 }
 function render(){
-  const side=['home','orders','stays','sales','goods','follow','voucher','source'];
-  const labels={home:'经营总览',follow:'经营跟进',source:'数据说明'};
+  const side=['home','orders','stays','sales','goods'];
+  const extras=['follow','voucher','source'];
+  const labels={home:'总览',follow:'经营跟进',source:'数据说明'};
+  const siteMenu=side.map(key=>btn(key,labels[key]||routeNames[key],'site-item')).join('')+
+    '<details class="more-menu"><summary class="site-item">更多'+symbolIcon('down')+'</summary><div>'+
+    extras.map(key=>btn(key,symbolIcon(key)+(labels[key]||routeNames[key]),'menu-entry')).join('')+'</div></details>';
   const dock={home:'总览',orders:'预约',business:'经营',more:'更多'};
   const isMetric=/^metric[0-4]$/.test(activeRoute);
   const parent=isMetric?history.state?.parent:null;
@@ -355,14 +444,14 @@ function render(){
     isMetric?(parent==='stays'?'stays':'home'):['update','input','previewData'].includes(activeRoute)?'source':activeRoute;
   const mobileRoute=parent==='business'||['sales','goods','follow'].includes(sideRoute)?'business':
     ['source','voucher'].includes(sideRoute)?'more':sideRoute==='stays'?'orders':sideRoute;
-  const home=activeRoute!=='home'?'':(deviceWarning?note(deviceWarning):'')+reservations()+
-    '<div class="layout">'+attention()+report()+'</div>'+
+  const home=activeRoute!=='home'?'':reservations()+(deviceWarning?note(deviceWarning):'')+
+    '<div class="layout">'+report()+attention()+'</div>'+
     '<div class="sync-meta"><span>每分钟检查报表版本</span><span id="sync-checked">正在检查</span>'+
     (localKeys.size?'<span>含本机导入</span>':'')+'</div>';
   OwnerViews.renderShell({
     store:d.store,route:activeRoute,sideRoute,mobileRoute,routeNames,
-    tools:btn('refresh',icon('refresh')+'检查报表','refresh-button'),
-    side:side.map(key=>btn(key,labels[key]||routeNames[key],'site-item')).join(''),
+    tools:btn('refresh',symbolIcon('refresh')+'<span>检查报表</span>','refresh-button'),
+    side:siteMenu,
     mobile:Object.entries(dock).map(([key,label])=>btn(key,symbolIcon(key)+label,'nav-item')).join(''),
     home
   });
@@ -391,15 +480,21 @@ function restoreView(){
   orderFilter=Number.isInteger(state?.filter)&&safeStatus[state.filter]?state.filter:0;
   saleSort=[1,2].includes(state?.sort)?state.sort:0;
   if(periods.includes(state?.period))day=state.period;
+  byNights=state?.nights===true;
+  showList=state?.list===true;
   if(activeRoute!=='previewData')pendingImport=null;
 }
 function rememberView(){
-  history.replaceState({...history.state,filter:orderFilter,sort:saleSort,period:day},'',routeUrl(activeRoute));
+  history.replaceState({...history.state,filter:orderFilter,sort:saleSort,period:day,nights:byNights,list:showList},'',routeUrl(activeRoute));
 }
 function navigate(key,{push=true}={}){
   if(!Object.hasOwn(routeNames,key)&&key!=='home')return;
-  if(key===activeRoute){window.scrollTo?.(0,0);return;}
-  if(push)history.pushState({ownerRoute:key,parent:activeRoute,period:day},'',routeUrl(key));
+  if(key===activeRoute){
+    document.querySelector('.more-menu[open]')?.removeAttribute('open');
+    window.scrollTo?.(0,0);return;
+  }
+  rememberView();
+  if(push)history.pushState({ownerRoute:key,parent:activeRoute,period:day,nights:byNights,list:showList},'',routeUrl(key));
   else history.replaceState({period:day},'',routeUrl(key));
   activeRoute=key;
   orderFilter=0;saleSort=0;
@@ -435,9 +530,11 @@ function previewPanel(){
     caption('仅保存在本机，不会发送给抖音。');
 }
 function followPanel(){
+  const values={new:num(d.new)+' 笔',stays:dated('today')+' '+num(d.today)+' 笔',
+    after:num(d.after)+' 条',sales:num(d.sales.items.length)+' 笔未约',goods:num(d.goods.listed)+' 件在售'};
   return caption('只记录本机核对进度。跨日或对应数据更新后，需重新核对。')+
     Object.keys(followFields).map(k=>actionRow(k,marked(k)?'check':'note',labelOf(k),
-      marked(k)?'本机已核对 · '+time(device.marks[k].at):'尚未标记',k==='new'?num(d.new)+' 笔':'')).join('');
+      marked(k)?'本机已核对 · '+time(device.marks[k].at):'尚未标记',values[k])).join('');
 }
 function actionError(text){
   let error=$('edit-error');
@@ -475,9 +572,9 @@ async function changeDevice(key){
       else{next.marks[target]={version:fingerprint(target),at:localNow()};message='已在本机标记核对';}
     }else return;
     await persistDevice(next);
-    if(nextDay)day=nextDay;
+    if(nextDay){day=nextDay;byNights=false;}
     if(key==='applyImport'){
-      activeRoute='home';history.replaceState({ownerRoute:'home',period:day},'',routeUrl('home'));
+      activeRoute='home';history.replaceState({ownerRoute:'home',period:day,nights:byNights,list:showList},'',routeUrl('home'));
     }
     render();inform(message);
   }catch(e){actionError(e.name==='Error'?e.message:'保存失败，请检查浏览器存储设置。');}
@@ -497,9 +594,9 @@ function orders(){
   if(!choices.some(c=>c.i===orderFilter))orderFilter=0;
   const subset=data.filter(row=>!orderFilter||row.status===safeStatus[orderFilter]);
   const filters=choices.map(({text,i,n})=>selected('filter'+i,text+' '+n,orderFilter===i)).join('');
-  return '<div class="section-head"><h3>共 '+num(d.total)+' 笔预约</h3>'+btn('stays','入住跟进'+arrow,'section-link')+'</div>'+
-    (data.length?'<p class="sample">来客首页收录 '+num(data.length)+' 笔，筛选仅限这些记录。</p>'+
-      '<div class="chips" role="group" aria-label="筛选预约">'+filters+'</div>'+visitList(subset)+
+  return '<div class="orders-summary"><div><span>全部预约</span><strong>'+num(d.total)+'<small> 笔</small></strong></div>'+
+    '<div class="orders-sample"><span>'+num(data.length)+' 笔明细样本</span><small>筛选仅限这些记录</small></div></div>'+
+    (data.length?'<div class="chips" role="group" aria-label="筛选预约">'+filters+'</div>'+visitList(subset)+
       caption('日期为预约月日。已入住不代表已核销。'):note('本期只有预约总数，暂无逐笔明细。'));
 }
 function sales(){
@@ -515,7 +612,7 @@ function metric(i){
   const tips=['按平台成交时间统计。','预约和实际到店分别统计。','在店数据可能跨多个周期。','核销金额与结算到账分开统计。','本期的退款可能来自更早的成交。'];
   return caption(tips[i])+periods.map(n=>{
     const r=d.reports['report'+n],m=r.metrics[i];
-    return '<div class="compare-row"><h3>'+n+' 日<small>'+period(r)+(localKeys.has('report'+n)?' · 本机导入':'')+'</small></h3>'+fact('金额','<span>'+amount(m[0])+'</span>'+diff(m[1],i===4))+fact('间夜','<span>'+num(m[2])+'</span>'+diff(m[3],i===4))+'</div>';
+    return '<div class="compare-row"'+(day===n?' data-selected aria-current="true"':'')+'><h3>'+n+' 日<small>'+period(r)+(localKeys.has('report'+n)?' · 本机导入':'')+'</small></h3>'+fact('金额','<span>'+amount(m[0])+'</span>'+diff(m[1],i===4))+fact('间夜','<span>'+num(m[2])+'</span>'+diff(m[3],i===4))+'</div>';
   }).join('')+caption('环比与前一个等长周期比较。各周期重叠，不能相加。');
 }
 function details(key,keep=false){
@@ -541,8 +638,9 @@ function details(key,keep=false){
     title='入住跟进';
     const stays=(d.bookings||[]).filter(b=>b.status==='已入住');
     const waiting=(d.bookings||[]).filter(b=>b.status==='待入住');
-    body=fact(dated('today')+'<small>'+sourceOf('today')+'</small>',num(d.today)+' 笔')+
-      fact('全部待入住<small>'+sourceOf('waiting')+'</small>',num(d.waiting)+' 笔')+
+    body='<div class="stat-pair">'+
+      fact(dated('today')+'<small>'+sourceOf('today')+'</small>',num(d.today)+' 笔')+
+      fact('全部待入住<small>'+sourceOf('waiting')+'</small>',num(d.waiting)+' 笔')+'</div>'+
       (d.today?note('入住前请先核对实际到店和退款状态。'):'')+
       (waiting.length?'<h3>待入住样本 · '+num(waiting.length)+' 笔</h3>'+caption('仅含来客预约首页的待入住记录。')+
         visitList(waiting,'预计离店'):'')+
@@ -554,8 +652,8 @@ function details(key,keep=false){
     title='团购商品';
     const g=d.goods;
     const stock=[['已上架',g.listed],['已下架',g.off],['审核中',g.review],['审核驳回',g.rejected],['待商家审核',g.merchant],['草稿',g.draft]];
-    body='<h3>商品状态</h3><div class="stock">'+stock.map(([name,count])=>fact(name,num(count))).join('')+'</div>'+
-      (g.warning?'<p class="risk">'+icon('warning')+'违规即将下架 '+num(g.warning)+' 件</p>':caption('暂无违规下架提醒'))+
+    body='<h3>商品状态</h3><div class="stock">'+stock.map(([name,count])=>'<div class="stock-stat"><span>'+name+'</span><strong>'+num(count)+'</strong></div>').join('')+'</div>'+
+      (g.warning?'<p class="risk">'+icon('warning')+'违规即将下架 '+num(g.warning)+' 件</p>':'<p class="good-state">'+symbolIcon('follow')+'暂未发现违规下架提醒</p>')+
       '<h3>在售记录 <small>'+time(d.snapshotAt)+'</small></h3>'+d.catalog.map(x=>'<div class="sale"><span>'+escapeText(x.name)+
         '<small>已售 '+num(x.sold)+(x.paidYuan!=null?' · 商促价 ¥'+num(x.paidYuan):'')+'</small></span><strong>'+shortMoney(x.priceYuan==null?null:x.priceYuan*100)+'</strong></div>').join('');
   }else if(key==='source'){
@@ -622,7 +720,11 @@ document.addEventListener('click',e=>{
   if(key==='refresh')return check(true);
   if(!d)return;
   if(['preview','undoImport','mark','applyImport'].includes(key))return changeDevice(key);
-  if(/^period(1|7|30)$/.test(key)){
+  if(['unitMoney','unitNights','toggleList'].includes(key)){
+    if(key==='toggleList')showList=!showList;
+    else byNights=key==='unitNights';
+    render();
+  }else if(/^period(1|7|30)$/.test(key)){
     day=Number(key.slice(6));render();
   }else if(/^filter[0-5]$/.test(key)||/^sort[0-2]$/.test(key)){
     if(key.startsWith('filter'))orderFilter=Number(key.slice(-1));
