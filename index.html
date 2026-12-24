@@ -11,23 +11,23 @@
   <title>缘缘抱团旅居 · 经营看板</title>
   <style>:root {
   color-scheme: light;
-  --ink: #122444;
-  --text: #344965;
-  --muted: #536781;
-  --line: #e5ebf4;
-  --canvas: #eff4fb;
+  --ink: #122142;
+  --text: #364665;
+  --muted: #536582;
+  --line: #e9eef8;
+  --canvas: #f3f6fc;
   --surface: #fff;
-  --brand: #2055cf;
-  --active: #1745bd;
-  --soft: #e9f1ff;
-  --good: #046d58;
-  --danger: #ad3e21;
+  --brand: #2854df;
+  --active: #183db8;
+  --soft: #edf3ff;
+  --good: #03755e;
+  --danger: #bc4227;
   --gutter: 32px;
   --dock: 0px;
   --safe: env(safe-area-inset-bottom, 0px);
   --radius: 16px;
   --pad: 26px;
-  --shadow: 0 2px 7px #1e41720c;
+  --shadow: 0 4px 18px #2a468609;
   --z-nav: 2;
   --z-toast: 3;
   --numbers: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -98,7 +98,16 @@ summary::-webkit-details-marker { display: none }
 
 /* Keep the sign in the clear part of the sky. Extend its blue beyond the frame. */
 #app-main { padding-top: 24px }
-.hero { position: relative; display: flex; align-items: center }
+.hero {
+  position: relative; display: flex; align-items: center;
+  background-color: #0873cd; color: white;
+  background-image: radial-gradient(ellipse at 4% 146%,#b5cbff 0%,#8278f3a1 23%,transparent 52%),
+    linear-gradient(116deg,#424de1 0%,#1869d5 27%,#1178d5e8 36%,#147cd800 55%), url("zelian-exterior.webp?v=d8951b122767");
+  background-size: 100% 100%, 100% 100%, 66% auto; background-repeat: no-repeat;
+  background-position: center, center, right 14%;
+  min-height: 187px; padding: 18px 32px 58px;
+  border-radius: var(--radius);
+}
 .hero h2 { font-size: 1.875rem; font-weight: 650; margin-bottom: 3px }
 .hero-info { display: flex; gap: 18px; align-items: center; min-height: 52px; text-align: left }
 .hero-time em { font-style: normal; font-variant-numeric: tabular-nums; margin-left: 4px }
@@ -242,7 +251,10 @@ summary::-webkit-details-marker { display: none }
   justify-content: center;
   min-height: 158px;
   border-radius: var(--radius) var(--radius) 0 0;
-
+  background-color: #eaf1ff; background-repeat: no-repeat;
+  background-image: linear-gradient(104deg,#e4eeff 0%,#f1efff 35%,#f1efffe0 44%,#e7edff00 70%),url("zelian-garden.webp?v=43f60fe8968a");
+  background-size: 100% 100%,62% auto;
+  background-position: center, right 55%;
 }
 .back-link { font-size: .875rem; color: var(--text); margin-top: -8px }
 .back-link svg { width: 17px; height: 17px }
@@ -345,6 +357,7 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   .nav-item[data-action="home"][aria-current] svg path:last-child { fill: white; stroke: white; stroke-width: 1.3 }
   .nav-item[data-action="more"][aria-current] svg { fill: var(--brand) }
   #app-main { padding-top: 18px }
+  .hero { min-height: 166px; background-size: 100% 100%,100% 100%, 68% auto; background-position: center,center, right 9% }
   .hero-info { display: grid; gap: 3px }
   .hero h2 { font-size: 1.5rem }
   .source-label { font-size: .875rem }
@@ -362,7 +375,7 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
 @media (max-width: 720px) {
   :root { --gutter: 14px; --pad: 17px; --dock: 64px }
   .masthead .frame { min-height: 60px; gap: 8px }
-  .masthead:has(+main #desk .hero) { color: white }
+  .masthead:has(+main #desk .hero) { color: white; background: linear-gradient(#2458c2, #2458c200) }
   .masthead:has(+main #offline:not([hidden]) + #desk .hero) { background: #2458c2 }
   .masthead:has(+main #desk .hero) button:focus-visible { outline-color: white }
   #offline:not([hidden]) { margin-block: 8px }
@@ -371,11 +384,25 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   .masthead:has(+main #desk .hero) .logo i:last-child { background: #79efff }
   .masthead:has(+main #desk .hero) #top-context { color: white; border-color: #ffffff75 }
   .masthead:has(+main #desk .hero) .refresh-button { color: white; position: relative; padding-inline: 12px }
+  .masthead:has(+main #desk .hero) .refresh-button::before {
+    content: ""; position: absolute; inset: 9px 0; background: #203d9d40; box-shadow: inset 0 0 0 1px #ffffff52; border-radius: 18px;
+    z-index: -1;
+  }
   .refresh-button { padding: 0 5px; gap: 6px }
   .refresh-button span { font-size: .8125rem }
   .refresh-button svg { width: 16px; height: 16px }
   #app-main { padding-top: 0 }
+  .hero {
+    margin: -60px calc(-1 * var(--gutter)) 0; min-height: 208px; padding: 66px 21px 68px; border-radius: 0;
+    background-image: linear-gradient(0deg, var(--canvas), #eef4ff00 30%),
+      linear-gradient(178deg,#1643b987 1%,transparent 33%),
+      linear-gradient(100deg,#464ee2 1%,#215cd7 36%,#155ccbd9 47%,#0783d900 64%),url("zelian-exterior.webp?v=d8951b122767");
+    background-size: 100% 100%,100% 100%,100% 100%,max(370px,87%) auto;
+    background-position: center,center,center,left 32vw top 36px;
+  }
+  .hero h2 { display: none }
   .hero-info { gap: 4px }
+  .hero-time { font-size: 1.4375rem; font-weight: 650 }
   .hero-time em { font-size: 1.0625rem; font-weight: 550 }
   .source-label { font-size: .8125rem; gap: 2px; font-weight: 500; text-shadow: 0 1px 3px #123e9466 }
   .overview { margin: -54px 0 0; padding-inline: var(--pad) }
@@ -448,6 +475,10 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   .route-header {
     margin: -60px calc(-1 * var(--gutter)) -18px; min-height: 170px; padding: 6px 21px 34px;
     justify-content: flex-start; border-radius: 0;
+    background-image: linear-gradient(180deg,#e8f2ff 0%,#e8f2ffbf 17%,#e8f2ff00 48%),
+      linear-gradient(98deg,#e8f2ff 0%,#eaf2ff 39%,#eaf1ffd9 52%,#eaf1ff00 78%),url("zelian-garden.webp?v=43f60fe8968a");
+    background-size: 100% 100%,100% 100%,max(67%,280px) auto;
+    background-position: center,center,right 49%;
   }
   .masthead:has(+main #offline[hidden] + #desk + #route-view:not([hidden])) { background: transparent }
   .back-link { margin-top: -2px; margin-bottom: 8px; font-size: .875rem; color: var(--ink) }
@@ -477,6 +508,7 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   .logo { width: 24px; height: 24px }
   .row-name small, .entry strong { font-size: .8125rem }
   #top-context { padding-left: 7px }
+  .hero { padding-inline: 15px; background-position: center,center,center,left 29vw top 36px }
   .hero-time em { font-size: .9375rem }
   .hero-time { font-size: 1.1875rem }
   .source-label, .count-label { font-size: .75rem }
@@ -511,7 +543,7 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   gap: 18px;
   padding: 14px 17px;
   border-radius: 13px;
-  background: #eef5ff;
+  background: linear-gradient(110deg,#f0f5ff,#f8f7ff);
 }
 .orders-summary>div { display: grid; gap: 3px }
 .orders-summary>div>span { color: var(--muted); font-size: .8125rem }
@@ -524,7 +556,7 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
 .route-content .stat-pair .fact {
   min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; align-content: space-between; justify-content: stretch;
   min-height: 104px; padding: 13px 14px; border: 0; border-radius: 13px;
-  background: #eef5ff;
+  background: linear-gradient(135deg,#f0f5ff,#f7f5ff);
 }
 .route-content .stat-pair .fact>span:first-child { max-width: none; color: var(--text); font-size: .875rem }
 .route-content .stat-pair .fact>b { max-width: none }
@@ -540,7 +572,7 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
 }
 .route-content .risk svg, .route-content .good-state svg { width: 18px; height: 18px }
 .route-content .good-state { background: #eff8f5; color: #1f6d59 }
-.compare-row[data-selected] { background: #eef5ff; border-radius: 12px; padding-inline: 15px }
+.compare-row[data-selected] { background: linear-gradient(100deg,#edf4ff,#f6f8ff); border-radius: 12px; padding-inline: 15px }
 .compare-row[data-selected], .compare-row[data-selected]+.compare-row { border-top: 0 }
 .compare-row[data-selected] h3 { color: var(--active) }
 .route-content .compare-row h3 { font-weight: 650 }
@@ -598,315 +630,44 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
+.snapshot-read::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #376be2;
+}
+#offline:not([hidden]) ~ section .snapshot-read::before { background: #a95b11 }
 @media(max-width: 540px) {
   .snapshot-read { font-size: .75rem; margin-bottom: 9px }
 }
 
-/* Hotel photographs, data hierarchy and responsive controls. */
-.masthead { background:#fff; border:0; box-shadow:0 1px 0 #1936610c }
-.masthead .frame { min-height:68px }
-.site-item { min-height:68px }
-.refresh-button { min-height:52px; position:relative; isolation:isolate; padding-inline:15px }
-.refresh-button::before { content:""; position:absolute; inset:6px 0; z-index:-1; background:var(--soft); border-radius:10px }
-.hero {
-  min-height:136px; padding:18px var(--pad) 22px; color:white;
-  background:linear-gradient(101deg,#123f99 0%,#1555b1 33%,#1265bf 45%,#1167be00 65%) center/100% 100% no-repeat,
-     url("zelian-exterior.webp?v=d8951b122767") right 15%/55% auto no-repeat,#126ac4;
-  border-radius:var(--radius) var(--radius) 0 0;
-}
-.hero h2 { font-size:1.875rem; font-weight:700; margin:0 }
-.hero-info { gap:17px; margin-bottom:-8px; border-radius:6px; min-height:52px }
-.hero-info .hero-time { display:flex; align-items:center; gap:6px; font-weight:500; font-size:1rem; line-height:1.5 }
-.hero-time svg { width:17px; height:17px }
-.hero-info .hero-time em { font-size:inherit; padding:0; margin:0; background:none; font-weight:650; font-style:normal; letter-spacing:.005em }
-.hero-info .hero-time time { white-space:nowrap; font-variant-numeric:tabular-nums }
-.hero-info .source-label { display:flex; gap:4px; color:white; text-shadow:none; font-size:.875rem }
-.hero-info .source-label::before { content:""; width:1px; height:14px; margin-right:12px; background:#ffffff65 }
-.overview {
-  margin:0; padding:4px var(--pad) 0; border-radius:0 0 var(--radius) var(--radius);
-  background:var(--surface); box-shadow:var(--shadow);
-}
-.overview:has(.priority) { padding-bottom:14px }
-.overview .section-head { min-height:58px; gap:12px; flex-wrap:wrap; justify-content:flex-start }
-.overview .section-link { margin-left:auto }
-.overview .section-head h2,.overview .section-link { flex-shrink:0 }
-.overview .laike-state, .route-content .laike-state {
-  display:flex; align-items:center; gap:7px; max-width:100%; margin:0; line-height:1.55;
-  color:#8b4d13; font-weight:500; font-size:.8125rem;
-}
-.laike-state::before { content:""; flex:0 0 7px; height:7px; background:#d87a16; border-radius:50% }
-.overview .laike-state.complete, .route-content .laike-state.complete { color:var(--good) }
-.laike-state.complete::before { background:#0c9676 }
-.overview .laike-state.busy, .route-content .laike-state.busy { color:var(--brand) }
-.laike-state.busy::before { background:var(--brand) }
-.overview .laike-state.long { order:3; flex-basis:100%; margin:-11px 0 12px }
-.route-content .laike-state { font-size:.9375rem; font-weight:650; margin-bottom:5px }
-.route-content .snapshot-read { color:var(--muted); margin-bottom:18px }
-.counts { padding:0 0 13px; margin:0 }
-.count { align-content:center; min-height:76px; gap:5px; padding:0 4px 6px }
-.count strong { letter-spacing:-.025em; font-size:2rem; font-weight:670 }
-.count+.count::before { height:48%; background:#dfe7f3 }
-.count-label { color:var(--text); font-size:.9375rem }
-.count small { font-size:.8125rem }
-.priority { min-height:52px; border-radius:10px; gap:9px; font-weight:550 }
-.priority::before { inset:2px 0; background:#edf5ff }
-.priority.attention { color:#993e11 }
-.priority.attention::before { background:#fff3e7 }
-.priority>svg:first-child { width:19px; height:19px }
-.layout { gap:18px; margin-top:18px }
-.layout>section { padding:0 var(--pad) 14px }
-.focus .section-head,.finance .section-head { min-height:74px; padding:12px 0 4px }
-.focus .entry { min-height:76px; padding:12px 0 }
-.focus .entry>strong { font-variant-numeric:tabular-nums; font-weight:650 }
-.entry.alert:is([data-action="after"],[data-action="goods"]) strong { color:var(--danger) }
-.topic { background:#eaf2ff; color:#2357c7; border-radius:12px }
-.topic-sales { color:#1754c6; background:#e8f0ff }
-.topic-after { color:#ba5013; background:#fff1e3 }
-.topic-goods { color:#6b4cc9; background:#f0edff }
-.topic-stays { color:#07715e; background:#e4f6f2 }
-.tabs { padding:3px; border-radius:11px; background:#edf2fa }
-.tabs button { min-width:48px; min-height:42px; border-radius:8px; color:#425979 }
-.tabs [aria-pressed="true"] { background:var(--brand); color:white; box-shadow:0 2px 4px #164cbd21 }
-.highlights { padding-block:14px 13px }
-.highlight b { font-weight:700; line-height:1.38; font-variant-numeric:tabular-nums }
-.highlight small { display:flex; align-items:center; gap:4px; flex-wrap:wrap; font-size:.8125rem }
-.highlight small span { margin-left:0 }
-.highlight .delta:is(.good,.bad) { padding:1px 5px }
-.highlight .delta.good { background:#e7f7f2; color:#046b56 }
-.highlight .delta.bad { background:#ffefea; color:#ac361e }
-.plot-tools { border-top:1px solid var(--line); padding-top:3px }
-.plot-tools .view-mode { height:48px }
-.units [aria-pressed="true"]::after { background:var(--brand); width:22px; left:calc(50% - 11px); bottom:0 }
-.plot { --bar-height:102px; --top-gap:26px; margin-top:5px }
-.plot::before { background:linear-gradient(#dde6f1 1px,transparent 1px) top/100% 33.333%; border-bottom:1px solid #bccce1 }
-.plot-fill::before { width:min(41px,46%); border-radius:5px 5px 0 0; background:linear-gradient(180deg,#3166eb 0%,#65a9fa 100%) }
-.nights .plot-fill::before { background:linear-gradient(180deg,#6450db,#a192f3) }
-.plot-value { background:var(--surface); font-weight:600; color:#203454; margin-bottom:3px }
-.plot-label { color:var(--text) }
-.section-foot { padding-top:8px; color:var(--muted) }
-.sync-meta { margin-top:19px; gap:3px 14px; font-size:.8125rem }
-.sync-meta .snapshot-read { margin:0; color:inherit; font-weight:400; font-size:inherit }
-.sync-meta span+span::before { display:none }
-.workspace-foot { padding-top:13px }
-.route-header {
-  min-height:150px;
-  background:linear-gradient(99deg,#e7f0ff 16%,#eaf3ff 42%,#eaf3ff00 75%) center/100% 100% no-repeat,
-    url("zelian-garden.webp?v=43f60fe8968a") right 60%/61% auto no-repeat,#e8f1ff;
-}
-.route-header h2 { color:var(--ink) }
-.route-meta { color:#344c6a; max-width:56% }
-.route-content .sale strong,.fact b,.visit { font-variant-numeric:tabular-nums }
-.orders-summary,.route-content .stat-pair .fact,.compare-row[data-selected] { background:#eef5ff; border-radius:10px }
-.orders-summary>div>strong { color:#1547ad }
-.chips button[aria-pressed="true"] { color:white; background:var(--brand); box-shadow:none }
-.chips button { background:#eff4fb; border-radius:9px }
-.visit.labels { color:var(--muted); font-weight:600 }
-.visit>b { font-weight:550 }
-.btn.primary { background:var(--brand) }
-.route-content>.note, .route-content>.caption { line-height:1.75 }
-@media (min-width:980px) {
-  #app-main { padding-top:20px }
-  .masthead .frame { gap:20px }
-  .site-nav { gap:clamp(18px,2.4vw,38px) }
-  .overview .laike-state { background:#fff5e6; padding:3px 10px; border-radius:7px }
-  .overview .laike-state.complete { background:#e5f6ef }
-  .overview .laike-state.busy { background:var(--soft) }
-  .overview .laike-state.long { order:0; flex:0 1 auto; max-width:64%; margin:0 }
-  .finance .section-head p { font-size:.875rem }
-  .count-label { display:flex; align-items:center; gap:6px }
-  .count-label svg { width:17px; height:17px; color:#506789 }
-  .count:first-child .count-label svg { color:var(--brand) }
-  .count.large strong { font-size:1.6rem; overflow-wrap:anywhere }
-  .count:hover,.entry:hover,.highlight:hover { background:#f5f8ff }
-  .focus .entry { padding-inline:4px }
-  .masthead .logo { width:31px; height:31px }
-  .masthead h1 { font-size:1.3125rem; letter-spacing:.015em }
-  .site-nav .site-item { font-size:.9375rem; padding-inline:3px }
-  .site-item[aria-current]::after,.more-menu:has([aria-current]) summary::after { width:calc(100% - 6px); border-radius:3px 3px 0 0 }
-  .finance .highlights { padding-block:8px 11px }
-  .layout .section-head { padding-block:10px 4px; min-height:68px }
-  .layout .focus .section-head { align-items:center; padding-block:1px 0 }
-  .layout .finance .plot { --bar-height:94px }
-  .route-content .visit:not(.labels):hover { background:#f5f8fe }
-  .focus .entry.alert:is([data-action="goods"],[data-action="after"]) strong { background:#fff1e8; border-radius:6px; padding:3px 8px }
-  .route-header { padding:14px 34px 24px }
-  .route-header .back-link { margin-top:-6px }
-}
-@media (min-width:980px) and (max-height:850px) {
-  .masthead .frame,.site-item { min-height:60px }
-  #app-main { padding-top:14px }
-  .hero { min-height:113px; padding-block:11px 14px; background-size:100% 100%,55% auto; background-position:center,right 12% }
-  .hero h2 { font-size:1.6875rem }
-  .overview { padding-top:0 }
-  .overview:has(.priority) { padding-bottom:8px }
-  .overview .section-head { min-height:52px }
-  .counts { padding-bottom:6px }
-  .count { min-height:66px }
-  .count strong { font-size:1.8125rem }
-  .layout { margin-top:14px }
-  .layout .section-head { min-height:61px; padding:7px 0 2px }
-  .layout .finance .highlights { padding-block:4px 8px }
-  .layout .finance .plot { --bar-height:76px; margin-top:0; --foot-size:32px }
-  .layout .focus .entry { min-height:69px; padding-block:8px }
-  .layout .section-foot { padding-top:4px }
-  .layout>section { padding-bottom:10px }
-}
-@media (min-width:721px) and (max-width:979px) {
-  .hero { min-height:150px; padding:20px 25px 28px; background-size:100% 100%,57% auto }
-  .hero-info { display:flex; gap:9px }
-  .hero-info .hero-time { font-size:.9375rem }
-  .hero-info .source-label { font-size:.8125rem }
-  .source-label .origin { display:none }
-  .count.large strong { font-size:1.375rem }
-  .focus { column-gap:22px }
-  .focus .section-head { min-height:62px; padding-block:5px }
-  .hero-info .source-label::before { margin-right:5px }
-}
-@media (max-width:979px) {
-  .count-label svg { display:none }
-  .mobile-nav { border-top:1px solid #e2e9f3; box-shadow:0 -2px 6px #1b3d7107; padding-inline:5px; background:white }
-  .nav-item { color:#526580; gap:2px; position:relative }
-  .nav-item[aria-current] { color:var(--brand) }
-  .nav-item::before { content:""; position:absolute; inset:0 30% auto; height:3px; background:transparent; border-radius:0 0 3px 3px; transition:background-color .16s ease }
-  .nav-item[aria-current]::before { background:var(--brand) }
-  .nav-item[data-action="home"][aria-current] svg { fill:var(--brand); stroke:var(--brand) }
-  .nav-item svg { width:22px; height:22px }
-  .hero-info .hero-time svg { width:16px; height:16px }
-}
-@media (max-width:720px) {
-  :root { --gutter:14px; --pad:17px; --dock:62px; --radius:15px }
-  .masthead .frame { min-height:60px; padding-inline:4px }
-  .masthead:has(+main #desk .hero) { background:transparent; box-shadow:none }
-  .masthead:has(+main #offline:not([hidden]) + #desk .hero) { background:#134cae }
-  .masthead:has(+main #desk .hero) .refresh-button::before {
-    inset:8px 0; border-radius:10px; background:rgb(8 46 115 / 43%); box-shadow:inset 0 0 0 1px #ffffff75;
+/* Keep the timestamp readable over the light facade at narrow widths. */
+@media (max-width: 780px) {
+  .hero-info .hero-time { font-size: 1.125rem; line-height: 1.6; letter-spacing: normal }
+  .hero-info .hero-time time { white-space: nowrap; font-variant-numeric: tabular-nums }
+  .hero-info .hero-time em {
+    padding: .13em .38em;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 600;
+    background: rgb(14 42 106 / 85%);
+    color: #fff;
+    border-radius: 6px;
+    text-shadow: none;
   }
-  .masthead:has(+main #route-view:not([hidden])) { box-shadow:none }
-  .masthead:has(+main #route-view:not([hidden])) .refresh-button::before { background:#f4f8ff; box-shadow:0 1px 3px #1b3b680e }
-  .brand { gap:8px }
-  .logo { width:26px; height:24px; margin-left:2px }
-  h1 { font-size:1.1875rem; letter-spacing:.014em; font-weight:650 }
-  .hero {
-    margin:-60px calc(-1 * var(--gutter)) 0; min-height:196px; border-radius:0;
-    padding:66px 21px 42px; align-items:center;
-    background:
-      linear-gradient(180deg,#0d47a8 0%,#0f55b9aa 18%,#105bbb00 34%),
-      linear-gradient(98deg,#123f99 0%,#1153b3 40%,#0d4ca8f5 53%,#0c56ae00 74%),
-      url("zelian-exterior.webp?v=d8951b122767") left 39vw top 36px/max(80%,306px) auto no-repeat,#0a77cc;
-  }
-  .hero h2 { display:block; font-size:1.5rem; line-height:1.35; letter-spacing:.015em }
-  .hero-info { min-height:52px; display:flex; gap:3px; margin-top:-3px; margin-bottom:-9px; color:white }
-  .hero-info .source-label { gap:0 }
-  .hero-info .source-label .explain { display:none }
-  .hero-info .source-label .origin,.hero-info .source-label::before { display:none }
-  .hero-info .source-label svg { width:15px; height:15px }
-  .hero-info .hero-time { font-size:.875rem; gap:5px; line-height:1.5; text-shadow:0 1px 2px #10367445 }
-  .hero-info .hero-time em { font-size:.9375rem; text-shadow:inherit }
-  .hero-info .hero-time svg { width:15px; height:15px }
-  #app-main:has(#offline:not([hidden])) .hero { min-height:145px; padding-top:16px }
-  .overview { margin:-33px 0 0; border-radius:var(--radius); padding:3px var(--pad) 5px; box-shadow:0 3px 8px rgba(24,65,128,.07) }
-  .overview:has(.priority) { padding-bottom:11px }
-  .overview .section-head { min-height:57px; gap:0 10px }
-  .section-head h2 { font-size:1.125rem; letter-spacing:0 }
-  .overview .laike-state { font-size:.75rem; gap:5px; font-weight:500 }
-  .overview .laike-state::before { flex-basis:6px; height:6px }
-  .overview .laike-state.long { margin:-4px 0 10px; font-size:.8125rem }
-  .overview .section-link { font-size:.8125rem; gap:1px }
-  .counts { margin-inline:-9px; padding:0 0 8px }
-  .count { min-height:74px; gap:5px; padding:1px 0 6px }
-  .count strong { font-size:1.8125rem; letter-spacing:-.025em }
-  .count-label { font-size:.8125rem; line-height:1.45; letter-spacing:0 }
-  .count+.count::before { height:45% }
-  .count.large strong { font-size:1.5rem }
-  .count small { font-size:.75rem }
-  .priority { gap:8px; font-size:.875rem; min-height:52px; margin:0; padding:0 12px; width:100% }
-  .priority::before { inset:3px 0 }
-  .layout { gap:14px; margin-top:14px }
-  .layout>section { padding-bottom:12px }
-  .focus .section-head { min-height:59px; padding:3px 0 0 }
-  .finance .section-head { min-height:68px; padding:13px 0 6px }
-  .finance .section-head>div:first-child { min-width:0 }
-  .finance .section-head p { font-size:.75rem; margin-top:4px; line-height:1.45; text-wrap:balance }
-  .tabs button { font-size:.8125rem; padding-inline:10px; min-width:45px }
-  .highlights { padding:10px 0 12px; gap:14px }
-  .highlight { min-width:0; gap:4px }
-  .highlight:last-child { padding-left:7px }
-  .highlight>span { font-size:.875rem }
-  .highlight b { font-size:1.5625rem; line-height:1.23 }
-  .highlight b.smaller { font-size:1.0625rem }
-  .highlight small { font-size:.8125rem; gap:3px }
-  .plot-tools { margin-top:0; padding-top:2px }
-  .plot-tools .view-mode { height:44px }
-  .plot { --bar-height:82px; --foot-size:31px; --top-gap:24px; margin:3px -5px 0 }
-  .plot-value { font-size:.75rem }
-  .plot-fill::before { width:min(36px,46%) }
-  .section-foot { font-size:.75rem; line-height:1.6; padding:6px 0 2px }
-  .topic { border-radius:11px }
-  .focus .entry { min-height:72px; gap:10px; padding:10px 0 }
-  .sync-meta { flex-direction:column; gap:3px; margin-top:16px; font-size:.75rem }
-  .workspace-foot { padding-top:7px }
-  .route-header {
-    min-height:168px; padding:6px 21px 35px;
-    background:linear-gradient(180deg,#e8f2ff 1%,#e8f2ff00 49%),linear-gradient(99deg,#e8f2ff 0%,#e8f2ff 41%,#e8f2ffce 58%,#e8f2ff00 82%),
-       url("zelian-garden.webp?v=43f60fe8968a") right 50%/max(73%,286px) auto no-repeat,#e8f2ff;
-  }
-  .route-header h2 { font-size:1.5rem }
-  .route-header .route-meta { color:#2e4665; max-width:64% }
-  .route-content { padding-top:16px }
-  .route-content .fact>b { font-size:.875rem }
-  .route-content .fact { gap:8px }
-  .orders-summary { padding:13px 15px }
+  .hero-info .source-label { text-shadow: 0 1px 3px #102e72, 0 0 5px #143682 }
 }
-@media (max-width:374px) {
-  :root { --gutter:10px; --pad:13px }
-  h1 { font-size:1.0625rem }
-  .masthead .frame { gap:4px }
-  .hero { padding-inline:16px; background-position:center,center,left 37vw top 38px }
-  .hero-info .hero-time { font-size:.8125rem }
-  .hero-info .hero-time svg { display:none }
-  .hero-info .hero-time em { font-size:.875rem }
-  .hero h2 { font-size:1.375rem }
-  .overview .section-head { gap:0 6px }
-  .overview .section-link { font-size:.75rem }
-  .overview .section-head h2 { font-size:1.0625rem }
-  .count strong { font-size:1.625rem }
-  .count-label { font-size:.75rem }
-  .tabs button { min-width:42px; padding-inline:7px }
-  .highlight b { font-size:1.25rem }
-  .highlight b.smaller { font-size:.9375rem }
-  .plot-value { font-size:.75rem; letter-spacing:-.025em }
-  .section-foot { padding-top:4px }
-}
-@media (hover:hover) {
-  .refresh-button:hover::before { background:#dce9ff }
-  .hero .hero-info:hover { text-decoration:underline; text-underline-offset:4px }
-  .priority:hover::before { filter:brightness(.97) }
+@media (max-width: 360px) {
+  .hero-info .hero-time { font-size: 1rem }
+  .hero-info .hero-time em { font-size: .9375rem }
 }
 
-@media (max-width:720px) and (max-height:795px) {
-  .hero { padding-block:60px 33px; min-height:173px }
-  .hero h2 { font-size:1.375rem }
-  .hero-info { margin-top:-5px }
-  .overview { padding-top:0; margin-top:-27px }
-  .overview .section-head { min-height:52px }
-  .count { min-height:67px; padding-bottom:4px }
-  .counts { padding-bottom:4px }
-  .overview:has(.priority) { padding-bottom:7px }
-  .layout { margin-top:11px }
-  .layout .finance .section-head { min-height:60px; padding-block:8px 3px }
-  .layout .highlights { padding:7px 0 9px }
-  .layout .plot { --bar-height:66px; margin-top:1px }
-}
-@media (min-width:540px) and (max-width:720px) {
-  .hero { background-size:100% 100%,100% 100%,68% auto; background-position:center,center,left 42vw top 14px }
-}
-@media (max-width:420px) {
-  .hero-info .hero-time { position:relative; isolation:isolate }
-  .hero-info .hero-time::before { content:""; position:absolute; inset:-4px -8px; z-index:-1; background:#0a367a55; border-radius:7px }
-}
-@media (max-width:374px) {
-  .overview .section-head { gap:0 6px }
-  .overview .laike-state { letter-spacing:-.01em }
+.laike-state { margin: 0 0 5px; color: #905014; font-size: .875rem; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere }
+.laike-state.complete { color: #096956 }
+@media (max-width: 480px) {
+  .laike-state { font-size: .8125rem }
 }
 </style>
   <script>'use strict';
@@ -974,7 +735,7 @@ const diff = (p,rev=false) => p==null ? '<span class="dim">—</span>' : '<span 
   <nav id="mobile-nav" class="mobile-nav" aria-label="快捷导航"></nav>
   <div id="toast" role="status" hidden></div>
   <span id="laike-bridge" hidden></span>
-  <script src="reader.js?v=cf4d0fc3654a"></script>
+  <script src="reader.js?v=dea81bbd7a89"></script>
   <script src="open.js?v=30bac7d2937c"></script>
 </body>
 </html>
