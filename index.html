@@ -616,6 +616,32 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   .route-actions .btn { min-width: 0; border-radius: 12px }
   #toast { bottom: calc(var(--dock) + var(--safe) + 12px) }
 }
+
+/* Reading the website and collecting bookings have separate timestamps. */
+.snapshot-read {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  color: #425b7c;
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.snapshot-read::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #376be2;
+}
+#offline:not([hidden]) ~ section .snapshot-read::before { background: #a95b11 }
+@media(max-width: 540px) {
+  .snapshot-read { font-size: .75rem; margin-bottom: 9px }
+}
 </style>
   <script>'use strict';
 const $ = id => document.getElementById(id);
@@ -659,7 +685,7 @@ const diff = (p,rev=false) => p==null ? '<span class="dim">—</span>' : '<span 
   <main id="app-main" class="frame">
     <div id="offline" role="alert" hidden></div>
     <section id="desk" aria-label="经营总览" aria-live="polite">
-      <p class="loading">正在打开报表…</p>
+      <p class="loading" role="status">正在从网站读取加密快照…</p>
     </section>
     <section id="route-view" class="route-view" aria-labelledby="route-title" hidden>
       <div class="route-header">
@@ -681,7 +707,7 @@ const diff = (p,rev=false) => p==null ? '<span class="dim">—</span>' : '<span 
   </footer>
   <nav id="mobile-nav" class="mobile-nav" aria-label="快捷导航"></nav>
   <div id="toast" role="status" hidden></div>
-  <script src="reader.js?v=db90ba519478"></script>
-  <script src="open.js?v=9a00a3ea239f"></script>
+  <script src="reader.js?v=c07e1547fc17"></script>
+  <script src="open.js?v=e31486632e1e"></script>
 </body>
 </html>

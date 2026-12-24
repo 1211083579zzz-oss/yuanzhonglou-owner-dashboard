@@ -309,10 +309,14 @@ const periods=[1,7,30];
 const shortMoney=n=>n==null?'—':'¥'+num(n/100,n%100===0?0:2);
 const selected=(key,label,on)=>'<button data-action="'+key+'" aria-pressed="'+on+'">'+label+'</button>';
 const stampText=k=>stamp(k).slice(0,4)===cnDate().slice(0,4)?time(stamp(k)):stamp(k).slice(0,16).replace('T',' ');
-function updateReportCheck(at=Date.now()){
-  siteCheckedAt=at;
-  const el=$('sync-checked');
-  if(el)el.textContent=at?'上次检查 '+new Date(at+28800000).toISOString().slice(11,16):'正在检查';
+const snapshotStatus=()=>'<p class="snapshot-read" id="'+(activeRoute==='home'?'sync-checked':'source-checked')+'" role="status">正在读取网站快照…</p>';
+function updateReportCheck(){
+  const el=$(activeRoute==='home'?'sync-checked':'source-checked');
+  if(!el)return;
+  if(checking||!siteCheckedAt){el.textContent='正在读取网站快照…';return;}
+  const iso=new Date(siteCheckedAt+28800000).toISOString();
+  const day=iso.slice(0,4)===cnDate().slice(0,4)?md(iso):iso.slice(0,10);
+  el.textContent=($('offline').hidden?'网站快照已读取':'上次成功读取网站快照')+' · '+day+' '+iso.slice(11,19);
 }
 const safeStatus=['全部','已入住','已离店','已取消','已退款','待入住'];
 // Quantities in the source are fen and room nights. The chart alone uses shortened labels.
@@ -385,7 +389,7 @@ function reservations(){
   const imported=all.some(k=>localKeys.has(k));
   const origin=imported?'含本机导入':'预约快照';
   const at=stampText('today');
-  const asOf=mixed?'各项时间分别标注':'<time aria-label="预约数据截至 '+escapeText(at)+'">'+
+  const asOf=mixed?'各项时间分别标注':'预约截至 <time aria-label="预约数据截至 '+escapeText(at)+'">'+
     escapeText(at).replace(/^(\d\d)\/(\d\d) (\d\d:\d\d)$/,'$1月$2日 <em>$3</em>')+'</time>';
   const counts=['today','new','waiting','total'].map(k=>{
     const timeLabel=mixed?'<small>'+stampText(k)+'</small>':'';
@@ -395,7 +399,7 @@ function reservations(){
   return '<div class="hero"><div><h2>经营总览</h2>'+btn('source','<span class="hero-time">'+asOf+'</span>'+
     '<span class="source-label">'+origin+' · 抖音来客尚未直连'+arrow+'</span>','hero-info')+'</div></div>'+
     '<section class="overview"><div class="section-head"><h2 id="page-title" tabindex="-1">酒店预约</h2>'+
-    btn('orders','预约记录'+arrow,'section-link')+'</div><div class="counts">'+counts+'</div>'+priority()+'</section>';
+    btn('orders','预约记录'+arrow,'section-link')+'</div>'+snapshotStatus()+'<div class="counts">'+counts+'</div>'+priority()+'</section>';
 }
 function priority(){
   const {warning,rejected}=d.goods;
@@ -448,7 +452,7 @@ function render(){
     ['source','voucher'].includes(sideRoute)?'more':sideRoute==='stays'?'orders':sideRoute;
   const home=activeRoute!=='home'?'':reservations()+(deviceWarning?note(deviceWarning):'')+
     '<div class="layout">'+report()+attention()+'</div>'+
-    '<div class="sync-meta"><span>每分钟检查报表版本</span><span id="sync-checked">正在检查</span>'+
+    '<div class="sync-meta"><span>打开时读取网站快照，前台每分钟检查报表版本</span>'+
     (localKeys.size?'<span>含本机导入</span>':'')+'</div>';
   OwnerViews.renderShell({
     store:d.store,route:activeRoute,sideRoute,mobileRoute,routeNames,
@@ -457,8 +461,9 @@ function render(){
     mobile:Object.entries(dock).map(([key,label])=>btn(key,symbolIcon(key)+label,'nav-item')).join(''),
     home
   });
-  updateReportCheck(siteCheckedAt);
+
   if(activeRoute!=='home'&&(activeRoute!=='input'||!$('paste')))details(activeRoute,true);
+  updateReportCheck();
   shown=cnDate();
 }
 const routeNames={orders:'预约记录',total:'预约记录',today:'今日待入住',new:'新订与变更',waiting:'全部待入住',after:'取消与退款',stays:'入住跟进',business:'经营管理',sales:'预售订单',goods:'团购商品',follow:'经营跟进',more:'更多功能',source:'接入状态',voucher:'团购券说明',update:'本机导入',input:'导入汇总',previewData:'核对本机更新',metric0:'成交明细',metric1:'预约明细',metric2:'在店明细',metric3:'核销明细',metric4:'退款明细'};
@@ -511,7 +516,7 @@ const labelOf=k=>({...queue,stays:'入住跟进',sales:'预售订单',goods:'团
 const sourceOf=k=>(localKeys.has(k)?'本机导入':'网站快照')+' · '+stampText(k);
 function updatePanel(){
   const entries=[...localKeys];
-  return caption('此页每分钟检查已发布的报表，不会从抖音来客请求订单或经营数据。下面的粘贴只保存在当前浏览器。')+
+  return snapshotStatus()+caption('此页每分钟检查已发布的报表，不会从抖音来客请求订单或经营数据。下面的粘贴只保存在当前浏览器。')+
     actionRow('refresh','refresh','检查网站报表','重新读取已发布的数据','')+
     actionRow('input','phone','粘贴汇总至本机','更新本机预约统计或经营概览','')+
     actionRow('source','clock','数据来源与接入状态','查看记录时间和平台连接情况','')+
@@ -660,7 +665,7 @@ function details(key,keep=false){
         '<small>已售 '+num(x.sold)+(x.paidYuan!=null?' · 商促价 ¥'+num(x.paidYuan):'')+'</small></span><strong>'+shortMoney(x.priceYuan==null?null:x.priceYuan*100)+'</strong></div>').join('');
   }else if(key==='source'){
     title='数据说明';
-    body=note('看板未直连抖音来客，每分钟只检查网站报表。实时订单、接单、入住和核销请在来客查看或办理。')+
+    body=snapshotStatus()+note('打开链接时会读取网站上最近发布的快照。看板未直连抖音来客，每分钟只检查网站报表。实时订单、接单、入住和核销请在来客查看或办理。')+
       '<h3>记录时间 · 北京时间</h3>'+[...Object.keys(queue),'sales','goods','report1','report7','report30'].map(k=>fact(k==='today'?dated(k):labelOf(k),sourceOf(k))).join('')+
       caption('预约时间为汇总记录时间，部分明细来自较早的复核。持有完整链接即可查看，请勿转发。');
   }else if(key==='voucher'){
