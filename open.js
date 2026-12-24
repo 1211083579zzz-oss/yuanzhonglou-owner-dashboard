@@ -45,6 +45,7 @@ async function check(manual=false){
     }
     // Only a valid new report or the exact already-validated ciphertext counts.
     siteCheckedAt=Date.now();
+    connectReader();
     $('offline').hidden=true;$('offline').textContent='';
   }catch{
     if(stop.signal.aborted)reason='读取报表超时';

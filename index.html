@@ -663,6 +663,12 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
   .hero-info .hero-time { font-size: 1rem }
   .hero-info .hero-time em { font-size: .9375rem }
 }
+
+.laike-state { margin: 0 0 5px; color: #905014; font-size: .875rem; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere }
+.laike-state.complete { color: #096956 }
+@media (max-width: 480px) {
+  .laike-state { font-size: .8125rem }
+}
 </style>
   <script>'use strict';
 const $ = id => document.getElementById(id);
@@ -728,7 +734,8 @@ const diff = (p,rev=false) => p==null ? '<span class="dim">—</span>' : '<span 
   </footer>
   <nav id="mobile-nav" class="mobile-nav" aria-label="快捷导航"></nav>
   <div id="toast" role="status" hidden></div>
-  <script src="reader.js?v=c07e1547fc17"></script>
-  <script src="open.js?v=e31486632e1e"></script>
+  <span id="laike-bridge" hidden></span>
+  <script src="reader.js?v=dea81bbd7a89"></script>
+  <script src="open.js?v=30bac7d2937c"></script>
 </body>
 </html>
