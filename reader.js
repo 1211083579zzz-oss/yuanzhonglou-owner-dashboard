@@ -303,7 +303,9 @@ function sourceLine(){
 }
 function pageStatus(){
   const ok=readerState==='complete'&&sourceLine()===pageMessage&&!pageMessage.includes('未更新');
-  return '<p class="laike-state'+(ok?' complete':'')+'" role="status">'+escapeText(sourceLine())+'</p>';
+  const line=sourceLine();
+  const state=ok?' complete':['ready','reading','saving'].includes(readerState)?' busy':'';
+  return '<p class="laike-state'+state+(line.length>10?' long':'')+'" role="status">'+escapeText(line)+'</p>';
 }
 function sourceControls(){
   if(readerState==='absent'||readerState==='unsupported')return note('打开链接时会读取网站上最近发布的快照。看板未直连抖音来客，每分钟只检查网站报表。实时订单、接单、入住和核销请在来客查看或办理。')+
@@ -569,17 +571,17 @@ function reservations(){
   const imported=all.some(k=>localKeys.has(k));
   const origin=imported?'含本机导入':all.every(k=>pageKeys.has(k))?'本机来客网页':'预约快照';
   const at=stampText('today');
-  const asOf=mixed?'各项时间分别标注':'预约截至 <time aria-label="预约数据截至 '+escapeText(at)+'">'+
+  const asOf=mixed?'各项时间分别标注，查看来源':symbolIcon('source')+'预约截至 <time aria-label="预约数据截至 '+escapeText(at)+'，'+origin+(readerState==='absent'?'，抖音来客尚未直连':'')+'，查看数据说明">'+
     escapeText(at).replace(/^(\d\d)\/(\d\d) (\d\d:\d\d)$/,'$1月$2日 <em>$3</em>')+'</time>';
   const counts=['today','new','waiting','total'].map(k=>{
     const timeLabel=mixed?'<small>'+stampText(k)+'</small>':'';
-    return btn(k,'<strong aria-label="'+num(d[k])+' 笔">'+num(d[k])+'</strong><span class="count-label">'+dated(k)+'</span>'+
+    return btn(k,'<strong aria-label="'+num(d[k])+' 笔">'+num(d[k])+'</strong><span class="count-label">'+symbolIcon(k==='today'?'bed':k)+dated(k)+'</span>'+
       timeLabel,'count'+(mixed||d[k]>=1000?' large':''));
   }).join('');
   return '<div class="hero"><div><h2>经营总览</h2>'+btn('source','<span class="hero-time">'+asOf+'</span>'+
-    '<span class="source-label">'+origin+(readerState==='absent'?' · 抖音来客尚未直连':' · 数据说明')+arrow+'</span>','hero-info')+'</div></div>'+
+    '<span class="source-label"><span class="origin">'+origin+' · </span><span class="explain">数据说明</span>'+arrow+'</span>','hero-info')+'</div></div>'+
     '<section class="overview"><div class="section-head"><h2 id="page-title" tabindex="-1">酒店预约</h2>'+
-    btn('orders','预约记录'+arrow,'section-link')+'</div>'+pageStatus()+snapshotStatus()+'<div class="counts">'+counts+'</div>'+priority()+'</section>';
+    pageStatus()+btn('orders','预约记录'+arrow,'section-link')+'</div><div class="counts">'+counts+'</div>'+priority()+'</section>';
 }
 function priority(){
   const {warning,rejected}=d.goods;
@@ -632,7 +634,7 @@ function render(){
     ['source','voucher'].includes(sideRoute)?'more':sideRoute==='stays'?'orders':sideRoute;
   const home=activeRoute!=='home'?'':reservations()+(deviceWarning?note(deviceWarning):'')+
     '<div class="layout">'+report()+attention()+'</div>'+
-    '<div class="sync-meta"><span>'+(readerState==='absent'?'打开时读取网站快照':'本机来客助手 · 只读核对')+'，前台每分钟检查报表版本</span>'+
+    '<div class="sync-meta">'+snapshotStatus()+'<span>'+(readerState==='absent'?'打开时读取网站快照':'本机来客助手 · 只读核对')+'，前台每分钟检查报表版本</span>'+
     (localKeys.size?'<span>含本机导入</span>':'')+'</div>';
   OwnerViews.renderShell({
     store:d.store,route:activeRoute,sideRoute,mobileRoute,routeNames,
