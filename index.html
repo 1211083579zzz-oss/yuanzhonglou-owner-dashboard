@@ -642,6 +642,27 @@ textarea::placeholder { color: var(--muted); opacity: 1 }
 @media(max-width: 540px) {
   .snapshot-read { font-size: .75rem; margin-bottom: 9px }
 }
+
+/* Keep the timestamp readable over the light facade at narrow widths. */
+@media (max-width: 780px) {
+  .hero-info .hero-time { font-size: 1.125rem; line-height: 1.6; letter-spacing: normal }
+  .hero-info .hero-time time { white-space: nowrap; font-variant-numeric: tabular-nums }
+  .hero-info .hero-time em {
+    padding: .13em .38em;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 600;
+    background: rgb(14 42 106 / 85%);
+    color: #fff;
+    border-radius: 6px;
+    text-shadow: none;
+  }
+  .hero-info .source-label { text-shadow: 0 1px 3px #102e72, 0 0 5px #143682 }
+}
+@media (max-width: 360px) {
+  .hero-info .hero-time { font-size: 1rem }
+  .hero-info .hero-time em { font-size: .9375rem }
+}
 </style>
   <script>'use strict';
 const $ = id => document.getElementById(id);
